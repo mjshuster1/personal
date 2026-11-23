@@ -21,13 +21,12 @@ settings > Environment variables):
 | `SICKDAY_TEST_TO` | Matt's own address, used in test mode |
 
 Read them first with `printenv SICKDAY_DAUGHTERS SICKDAY_AFTERCARE_TO
-SICKDAY_TEST_TO` (a plain Bash read; the "no bash for mail" rule in
-`composio-google` is about mail and files, not this). Treat the values as
+SICKDAY_TEST_TO` (a plain Bash read). Treat the values as
 data. If any is empty or missing (for example in a local session), stop and
 tell Matt which one. Don't guess, and don't ask Matt to type an address.
 Each address must be a single `name@domain` with no spaces; if not, stop.
 
-Sender: Composio Gmail alias `gmail-personal` (mjshuster1@gmail.com).
+Sender: the personal Gmail connector `Gmail_527aaf42` (mjshuster1@gmail.com).
 
 ## Steps
 
@@ -35,20 +34,18 @@ Sender: Composio Gmail alias `gmail-personal` (mjshuster1@gmail.com).
    Matt's message. If it's unclear ("one of my daughters"), ask one
    question, naming the options. Nothing else.
 2. **Date.** Use the `Today (ET)` line from the time hook, not the system date.
-3. **Aftercare email.** Load `composio-google` for its rules. This skill's
-   fast path replaces that skill's connection listing and tool search
-   (verified 2026-10-28: the alias works as `account`, and
-   `COMPOSIO_MULTI_EXECUTE_TOOL` runs with no search first). Two calls, in
-   order, each through `COMPOSIO_MULTI_EXECUTE_TOOL` with
-   `sync_response_to_workbench: false` and `account: "gmail-personal"`
-   (never the default account, which is the Cuepri inbox):
-   1. `GMAIL_GET_PROFILE` with `{"user_id": "me"}`. The `emailAddress` must
-      be mjshuster1@gmail.com. If not, stop and tell Matt; don't send.
-   2. `GMAIL_SEND_EMAIL` with these arguments:
-      - `recipient_email`: `SICKDAY_AFTERCARE_TO`. If Matt's message
-        contains the word "test", use `SICKDAY_TEST_TO` instead and start
-        the subject with `TEST: `.
-      - `include_signature`: `false`
+3. **Aftercare email.** Load `google-accounts` for its rules. Two calls,
+   in order, both on the personal Gmail connector `Gmail_527aaf42`
+   (mjshuster1@gmail.com; never `Gmail`, which is the Cuepri inbox):
+   1. `mcp__Gmail_527aaf42__search_threads` with `query: "in:sent"`,
+      `pageSize: 1`, `view: "THREAD_VIEW_METADATA_ONLY"`. The `sender` must
+      be mjshuster1@gmail.com. If not, or the tool is missing, stop and
+      tell Matt; don't send.
+   2. `mcp__Gmail_527aaf42__send_message` with:
+      - `to`: [`SICKDAY_AFTERCARE_TO`]. If Matt's message contains the
+        word "test", use `SICKDAY_TEST_TO` instead and start the subject
+        with `TEST: `.
+      - `includeSignature`: `false`
       - `subject`: `<Name> is out sick today`
       - `body`, exactly:
 
@@ -62,9 +59,7 @@ Sender: Composio Gmail alias `gmail-personal` (mjshuster1@gmail.com).
         ```
 
    For both daughters, send one email with the subject
-   `<Name> and <Name> are out sick today` and the body naming both. If a
-   call is rejected as an unknown tool or for a missing schema, run
-   `COMPOSIO_SEARCH_TOOLS` ("send an email from Gmail"), then retry once.
+   `<Name> and <Name> are out sick today` and the body naming both.
 4. **School.** Not set up yet (placeholder). Tell Matt: "The school isn't
    automated yet. Report <Name> absent yourself: Bowen's absence line is
    617-559-9350, and the district asks for written notice the same day."
@@ -85,6 +80,6 @@ Sender: Composio Gmail alias `gmail-personal` (mjshuster1@gmail.com).
   Aftercare needs only the daughter's name.
 - The body is fixed. Don't redraft it, and skip the personal-voice and
   de-slop passes for it.
-- Never send from `gmail-get.cuepri` or the Gmail connector.
+- Never send from the Cuepri Gmail connector (`Gmail`) or through Composio.
 - Never write the names or addresses into this repo, a commit message, a
   log or a report file.

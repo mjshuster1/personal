@@ -32,10 +32,10 @@ Edited in the personal repo, under skills/. Installed into every session by the 
   - Use when: A high-stakes decision with real options where you want disagreement, not agreement.
   - Try: "Run an expert panel on whether to price per site or per client."
   - Returns: Independent opinions, cross-examination, a fact check and a disagreement map, inline in chat.
-- composio-google | How to read your venture and personal Gmail and Drive through Composio: account aliases, always name the account (the default Gmail account is the day-job inbox), read-only.
-  - Use when: A task needs your venture or personal Gmail or Drive, not the Cuepri inbox.
+- google-accounts | Which Gmail, Calendar and Drive connector is which of your three Google accounts (Cuepri, personal, advisory); confirms the account before relying on it; read-only.
+  - Use when: A task needs your venture or personal mail, calendar or files, not just Cuepri.
   - Try: "Check my advisory Gmail for anything from the bank this week."
-  - Rule: Always name the account. Read-only.
+  - Rule: Picks the account on purpose and confirms it. Read-only.
 - sick-day | Say a daughter is home sick and it emails the aftercare address from your personal Gmail; the school report is a placeholder until the Bowen form link is found.
   - Use when: One of your daughters is home sick.
   - Try: "Quickly, Ava is home sick."

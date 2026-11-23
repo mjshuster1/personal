@@ -260,9 +260,10 @@ Write email drafts inline in the chat for Matt to copy into Gmail himself.
 Never create a Gmail draft. Send email only when Matt asks for that send in
 the current conversation, or when a skill he approved names the recipient
 and the send (for example `sick-day`, or the `ai-research-digest` routine's
-weekly report to Matt). The Gmail connector is the Cuepri inbox; send
-personal and venture mail through Composio (`gmail-personal`,
-`gmail-advisory`), per the `composio-google` skill.
+weekly report to Matt). Each Google account has its own Gmail, Calendar
+and Drive connector, and the names don't say which is which: load the
+`google-accounts` skill for the map before using any of them (the plain
+`Gmail` connector is the Cuepri inbox).
 
 Before drafting anything written as Matt (email, text, message, post), load
 the personal-voice skill, check the draft against it, and run it through the

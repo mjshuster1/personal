@@ -69,7 +69,9 @@ function hooks() {
 
 // Composio tools Matt wants without a prompt. Merged into permissions.allow,
 // never replacing rules already there. MULTI_EXECUTE_TOOL also runs writes;
-// the read-only rule lives in skills/composio-google.
+// the read-only rule lives in skills/google-accounts and the routines'
+// own rules. Still used by the consultant CRM routine and cuepri-workspace's
+// HubSpot bulk updates.
 const ALLOW = [
   'mcp__Composio__COMPOSIO_SEARCH_TOOLS',
   'mcp__Composio__COMPOSIO_GET_TOOL_SCHEMAS',

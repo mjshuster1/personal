@@ -2,7 +2,7 @@
 
 Matt's working rules that hold in every project: how he writes, how drafts
 get cleaned up, how documents get reviewed, and how his tools are reached.
-The voice and review skills hold at any company; `composio-google` is
+The voice and review skills hold at any company; `google-accounts` is
 Matt-specific tooling. Plain markdown, nothing tied to one model.
 
 ## What's here
@@ -14,8 +14,8 @@ Matt-specific tooling. Plain markdown, nothing tied to one model.
 | `skills/document-review/` | reviews a document in four passes, always in this order: substance, slop, bloat, clarity; plus an optional deep review for documents that drive a decision |
 | `skills/reader-sim/` | simulates busy readers getting an email for the first time: phone inbox, one screen at a time, time budget, interruptions, memory quiz. Scores an original, rewrites and a tight control on comprehension and how far readers got. About 650k tokens a run, so only when asked |
 | `skills/expert-panel/` | runs an adversarial expert panel on a decision: frame, brainstorm, independent opinions, cross-examination, fact check, disagreement map, synthesis, cut. Full or light run by stakes. Inline in chat |
-| `skills/composio-google/` | how to read Matt's venture and personal Gmail and Drive through Composio: account aliases, always name the account (the default Gmail account is the day-job inbox), read-only, Drive read steps |
-| `skills/sick-day/` | "Quickly, <name> is home sick": emails the aftercare address from the personal Gmail through Composio, and holds a placeholder for reporting the absence to the school. Names and addresses come from `SICKDAY_*` environment variables in the cloud environment, never from this public repo |
+| `skills/google-accounts/` | which Gmail, Calendar and Drive connector is which of Matt's three Google accounts (Cuepri, personal, advisory), confirm the account before relying on it, read-only; plus the Composio Gmail path the consultant CRM routine still uses until its connectors are switched |
+| `skills/sick-day/` | "Quickly, <name> is home sick": emails the aftercare address from the personal Gmail connector, and holds a placeholder for reporting the absence to the school. Names and addresses come from `SICKDAY_*` environment variables in the cloud environment, never from this public repo |
 | `skills/ai-research-digest/` | routine only, not for normal sessions: the weekly method, scoring rules and source list for AI research. Writes `research/YYYY-MM-DD.md` |
 | `handoffs/` | session handoffs a fresh chat reads to pick up work; see its README. Not copied into sessions |
 | `research/` | the weekly reports, 12 weeks kept, and `PRACTICES.md`, the permanent log of what is in force, rejected or pending; read by the next run to avoid repeats. Not copied into sessions |
@@ -27,7 +27,7 @@ Session rules, hooks and agents, installed into `~/.claude/` by
 |---|---|
 | `claude/CLAUDE.md` | user-level rules for every session: Eastern-time timestamps and background-agent updates, the decision tiers (who decides what, the calls log, code taste; each repo adds its own hard lines and gates), commit straight to the default branch, cheapest capable model per subtask, how web access works in cloud sessions |
 | `hooks/et-time.js` | on each message, gives Claude the current Eastern time and date; when the session context is 400k+ tokens and the cache is warm, adds one line telling Claude to write a handoff file to `handoffs/`. Once per session, also compares the rules this container loaded (`rules.sha`, written by `install.js`) with `claude/CLAUDE.md` on main and, if they differ, tells Claude to read the current rules from main. Reads the session transcript, whose format is internal to Claude Code, so that line is best-effort and fails silent (re-check steps are in the file header) |
-| `install.js` (permissions step) | allows four Composio tools (search, get schemas, manage connections, multi-execute) without a prompt, merged into `~/.claude/settings.json` and never replacing other rules. Multi-execute also runs writes, so read-only (sends only from `skills/sick-day` or when Matt asks) is enforced by `skills/composio-google`, not by a permission |
+| `install.js` (permissions step) | allows four Composio tools (search, get schemas, manage connections, multi-execute) without a prompt, merged into `~/.claude/settings.json` and never replacing other rules. Multi-execute also runs writes, so read-only is enforced by `skills/google-accounts` and the routines' own rules, not by a permission. Still needed: the consultant CRM routine reads mail and cuepri-workspace runs HubSpot bulk updates through Composio |
 | `agents/karpathy-structural-review.md` | the structural reviewer `claude/CLAUDE.md` says to run before any structural change; carries its own copy of the pattern it checks against |
 | `agents/matt-proxy.md` | stands in for Matt on a call in any repo (2026-11-16): an everyday mode (a verdict or recommendation and its tier) and a conflict mode (argues for the old decision first; keep, amend or propose). Reads the user-level decision tiers in `claude/CLAUDE.md`, then the repo's live AGENTS.md and decisions log; holds no project facts; a repo lists its own inputs (consultant-workspace's AGENTS.md, Review panel). Replaces consultant-workspace's copy |
 
@@ -40,7 +40,7 @@ Company voice stays with the company: Cuepri's `voice.md` and
 `voice-samples/` live in `cuepri-workspace/vault/Cuepri/`, and layer on top of
 `personal-voice`. The two voice skills (`personal-voice`, `de-slop`) name
 no company, product, customer or industry, so they hold anywhere. Other
-skills, like `composio-google`, may name tools, account aliases and Matt's
+skills, like `google-accounts`, may name tools, account aliases and Matt's
 own addresses. Nothing in this repo may name a client or customer, hold PHI,
 or hold an employer's confidential material. (The research source list names
 public creators and publications only, never anyone Matt works for.)
@@ -99,7 +99,7 @@ exit 0
 `~/.claude/skills/` once:
 
 ```bat
-for %s in (personal-voice de-slop document-review expert-panel reader-sim composio-google sick-day) do mklink /J "%USERPROFILE%\.claude\skills\%s" "C:\Users\mjshu\Dev\AI_OS\personal\skills\%s"
+for %s in (personal-voice de-slop document-review expert-panel reader-sim google-accounts sick-day) do mklink /J "%USERPROFILE%\.claude\skills\%s" "C:\Users\mjshu\Dev\AI_OS\personal\skills\%s"
 ```
 
 Then, once, from the clone (Windows `cmd`). Check first that the old
