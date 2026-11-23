@@ -27,9 +27,10 @@ Google Docs, Sheets and Slides have one connector each (`Google_Docs`,
 `Google_Sheets`, `Google_Slides`). Which account they reach is not checked
 yet; assume Cuepri and confirm from the first result.
 
-The codes after the underscore are probably tied to each connector and
-may change if Matt removes and reconnects one (unverified). So treat the
-map as a starting point and confirm, per the rules below.
+The code after the underscore is the start of the connector's own id
+(seen in the CRM routine's connector list, 2026-11-23), so it stays the
+same unless Matt removes and reconnects that account, which probably
+makes a new id (unverified). That's why rule 2 still confirms the account from the first result.
 
 ## Rules
 
@@ -57,17 +58,3 @@ map as a starting point and confirm, per the rules below.
    before saying anything about recent mail.
 6. Client files may hold PHI. Don't copy file contents into a repo unless
    Matt asks, and screen them first per the repo's PHI rule.
-
-## Composio (only the CRM routine, until switched)
-
-Composio still holds Gmail for the advisory and personal accounts, used
-only by consultant-workspace's daily CRM routine (`ops/crm-daily.md`),
-because a scheduled task's connectors can only be changed in the claude.ai
-routine settings. Once that routine uses the connectors above, delete this
-section and Matt can remove the Google accounts from Composio. Composio
-itself stays: cuepri-workspace uses it for HubSpot bulk updates.
-
-Aliases: `gmail-advisory` (Advisory), `gmail-personal` (Personal). The
-default Composio Gmail account is the Cuepri inbox, so name the account on
-every call, and never use `gmail-get.cuepri`. `ops/crm-daily.md` has the
-exact calls.

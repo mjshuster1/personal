@@ -28,6 +28,12 @@ it to act or asked for it, and give any unavoidable term a short meaning.
 Technical detail belongs in files, commits and briefs to agents, not in
 chat. When he asks for the technical version, give it.
 
+Never hand Matt a command to run, in any shell, even when a README says to
+run one by hand (Matt, 2026-11-23). Do it in the session. If it needs his
+own computer, connect to it (`request_computer_folder`); if that isn't
+possible, give him one plain sentence to say to a Claude session on that
+machine.
+
 ## Product facts in replies
 
 Before stating what a product or vendor can do (features, plans, prices,
