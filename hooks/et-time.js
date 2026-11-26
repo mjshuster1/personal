@@ -16,6 +16,8 @@
 // Reading, not running the installer: a session's permission check refused
 // the installer on Nov 13. Cloud containers are reused,
 // so the setup script's copy can be days old.
+// Once per session it also warns when the always-read instructions pass
+// SIZE_WARN words (see sizeNote).
 // Single file on purpose: install.js copies only this file into cloud sessions.
 const fs = require('fs');
 const os = require('os');
@@ -110,6 +112,37 @@ function rulesNote(input) {
   return `Your session rules are out of date: claude/CLAUDE.md on main changed after this container loaded it. Before other work, read the current rules with: curl -s -H 'Accept: application/vnd.github.raw' '${RULES_URL}' Follow them over the rules loaded at session start, and tell Matt in one line that you read the updated rules.`;
 }
 
+// Once per session: '' unless the instructions loaded on every message are over
+// SIZE_WARN words: the user-level CLAUDE.md plus the project's CLAUDE.md and
+// AGENTS.md, with their @imports one level deep. Mike's brain broke at about
+// 54,500 always-read words (Nov 25); this catches the slide early.
+const SIZE_WARN = 12000;
+function words(file) {
+  try { return fs.readFileSync(file, 'utf8').split(/\s+/).filter(Boolean).length; } catch (e) { return 0; }
+}
+function sizeNote(input) {
+  const sp = statePath((input && input.session_id) || 'nosession').replace('ctxwatch', 'sizecheck');
+  if (fs.existsSync(sp)) return '';
+  try { fs.writeFileSync(sp, '1'); } catch (e) {}
+  const cwd = (input && input.cwd) || process.cwd();
+  const seen = new Set();
+  let total = 0;
+  const add = (file, depth) => {
+    const f = path.resolve(file);
+    if (seen.has(f) || !fs.existsSync(f)) return;
+    seen.add(f); total += words(f);
+    if (depth > 0) {
+      let text = ''; try { text = fs.readFileSync(f, 'utf8'); } catch (e) {}
+      for (const m of text.matchAll(/^@(\S+)/gm)) add(path.join(path.dirname(f), m[1].replace(/^~/, os.homedir())), depth - 1);
+    }
+  };
+  add(path.join(os.homedir(), '.claude', 'CLAUDE.md'), 1);
+  add(path.join(cwd, 'CLAUDE.md'), 1);
+  add(path.join(cwd, 'AGENTS.md'), 1);
+  if (total <= SIZE_WARN) return '';
+  return `The instructions loaded on every message here are about ${Math.round(total / 1000)}k words, over the ${SIZE_WARN / 1000}k line. Tell Matt in one line, and offer once to move what doesn't need to apply to every message onto pages read when needed.`;
+}
+
 try {
   const now = new Date();
   const t = now.toLocaleTimeString('en-US', {
@@ -121,7 +154,7 @@ try {
   });
   let input = null, extra = '';
   try { if (!process.stdin.isTTY) input = JSON.parse(fs.readFileSync(0, 'utf8')); } catch (e) {}
-  for (const note of [() => contextNote(input, now.getTime()), () => rulesNote(input)]) {
+  for (const note of [() => contextNote(input, now.getTime()), () => rulesNote(input), () => sizeNote(input)]) {
     try { const n = note(); if (n) extra = extra ? extra + '\n' + n : n; } catch (e) {}
   }
   process.stdout.write(JSON.stringify({
