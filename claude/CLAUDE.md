@@ -146,6 +146,15 @@ chat replies, not just files.
   - A handoff file points to these rules instead of restating them, so
     nothing drops between leads; it adds only what is specific to the
     plan.
+- Open work lives in the design docs too, not only in a handoff's Left
+  list (Matt, 2026-11-26). Each design doc's step table says which steps
+  are built, open or blocked, and the session that finishes a step updates
+  it. The lead's plan file keeps a Lanes list: each lane (the files one
+  session owns), what runs in it, and what is blocked on whom. At every
+  takeover and whenever a lane frees, the lead checks the step tables
+  against the Lanes list and starts any unblocked step in a free lane
+  without being asked. A full read-only sweep of every open step runs only
+  when the tables look stale, or about weekly.
 - Pick the model before the job and keep it. Switching models mid-chat
   re-reads the whole chat at full price.
 
