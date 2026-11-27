@@ -66,10 +66,21 @@ chat replies, not just files.
 - A session that starts from a handoff file deletes it once the work is picked
   up, and commits the delete.
 - A handoff means a handoff file (goal, done, left, decisions, what failed,
-  files touched, how to check it works: the exact commands) and a Kickstart prompt that Matt pastes into a new top-level session. A
-  session never starts its own successor with `create_session`: each one
-  files the new session under the one that started it, and a chain of
-  handoffs hit a limit at 8 on Nov 13 (observed, not documented). `create_session` is only for a lead starting its children.
+  files touched, how to check it works: the exact commands) and a Kickstart prompt. A
+  lead starts its own successor with `create_session` (the Kickstart
+  prompt as `prompt`, the new lead's title as `title`) while the chain has
+  room, and otherwise asks Matt to start a fresh chain (Matt, 2026-11-27,
+  replacing "a session never starts its own successor"). Room: `get_session`
+  with no id shows the lead's `lineage` (`depth`, `limit`; a chain of
+  handoffs hit a limit at 8 on Nov 13, observed, not documented). A lead
+  starts its successor only when its own depth is at most `limit` minus 3,
+  so the successor's children still fit; otherwise it writes the handoff,
+  pastes the Kickstart prompt and sends Matt a push notification to paste
+  it into a new top-level session, which starts a new chain at depth 0.
+  Every other session (a child, a non-lead) never starts its own successor.
+  No successor, and no new child, once `get_session` shows
+  `isUsingOverage` true or a weekly usage status other than allowed or
+  allowed_warning (Matt 19A, 2026-11-26); never into paid overage.
   The Kickstart prompt names the title the new session should get, and
   the new session's first action is to set it on itself with
   `set_session_title` (a session Matt starts gets an auto title from the
@@ -108,7 +119,13 @@ chat replies, not just files.
   starts and reports, as for background agents; if a child is quiet well
   past its expected time, tell Matt. When the lead's own context is large,
   it writes its handoff into the plan file, listing each running child's
-  session id, and pastes the Kickstart prompt for the next lead. Once the
+  session id, and starts the next lead or asks Matt to (above). Overnight,
+  while children are running, a lead sets one-shot check-ins on itself
+  (`send_later`) at about 11 PM, 2 AM and 5 AM ET. Each one runs
+  `get_session` on every running child; a child idle with no report gets a
+  `now` message, and if it is still stuck it is restarted from its brief;
+  otherwise the check-in does nothing. The handoff lists their trigger ids;
+  a successor deletes them (`delete_trigger`) and sets its own. Once the
   successor has taken over, it archives the old lead with
   `archive_session` and messages each running child its own session id so
   reports come to it. Don't use /compact as a cost cut: it adds a full
@@ -251,7 +268,9 @@ applies, so one practice reads the same wherever it is applied.
   the header, and drop a finished row after the reply that reports it
   done.
 - No scheduled check-ins while agents run unless Matt asks for them on a
-  long run. Each check-in rereads the whole conversation.
+  long run; the lead's overnight check-ins (Reversals and long sessions)
+  are that ask, standing (Matt, 2026-11-27). Each check-in rereads the
+  whole conversation.
 
 ## Git: commit to the default branch
 
