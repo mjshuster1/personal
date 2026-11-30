@@ -1,6 +1,6 @@
 # Skills and agents inventory
 
-Updated: 2026-11-17
+Updated: 2026-11-30
 Page: https://claude.ai/artifact/1L6onUFELu2jmU1F3ReLzT
 
 Source of truth for the page. Build it with `node inventory-page.js` and republish to the URL above.
