@@ -305,6 +305,22 @@ de-slop skill before showing it.
 
 American English everywhere: files, pages, email, commit messages.
 
+## Editing Matt's copy
+
+When trimming or tightening a draft (Matt, 2026-12-01):
+
+- Trim words, not links. Keep every sentence that connects one point to the
+  next. Cut repetition and filler first.
+- Short isn't the goal. An edited email still reads like someone wrote it
+  with care, not dashed off.
+- Never squeeze an unclear line shorter. Rewrite it so it says one plain
+  thing.
+- Before showing an edit, reread each piece cold, as the recipient. Does
+  every sentence follow from the one before? Would they get every line
+  without the context in your head? Fix whatever fails before Matt sees it.
+- Don't fact-check claims in copy Matt wrote. He backs them up on the call.
+  Correct only what he asks about.
+
 ## Structural changes
 
 Before any structural change (a new repo, submodule, or top-level folder,
