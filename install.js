@@ -43,6 +43,27 @@ function rules() {
   fs.writeFileSync(shaFile, sha + '\n');
 }
 
+// Pages the rules point to and sessions read only when needed (lead
+// playbook, cloud sessions), so they don't load on every message. Always
+// at ~/.claude/pages/, the path claude/CLAUDE.md names. Cloud: copied.
+// In place: a link to the clone's folder (a junction on Windows), so a
+// pull updates them like the rules.
+function pages() {
+  const src = path.join(repo, 'claude', 'pages');
+  const dst = path.join(home, 'pages');
+  fs.rmSync(dst, { recursive: true, force: true });
+  if (inPlace) {
+    fs.symlinkSync(src, dst, process.platform === 'win32' ? 'junction' : 'dir');
+    log(`pages linked to ${fwd(src)}`);
+    return;
+  }
+  fs.mkdirSync(dst, { recursive: true });
+  for (const f of fs.readdirSync(src).filter(f => f.endsWith('.md'))) {
+    fs.copyFileSync(path.join(src, f), path.join(dst, f));
+  }
+  log('pages copied');
+}
+
 function hooks() {
   let script = path.join(repo, 'hooks', 'et-time.js');
   if (!inPlace) {
@@ -119,7 +140,7 @@ function agents() {
   log('agents copied');
 }
 
-for (const step of [rules, hooks, permissions, advisor, agents]) {
+for (const step of [rules, pages, hooks, permissions, advisor, agents]) {
   try { fs.mkdirSync(home, { recursive: true }); step(); }
   catch (e) { log(`${step.name} failed: ${e.message}`); }
 }

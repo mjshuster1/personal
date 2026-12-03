@@ -1,0 +1,122 @@
+# Lead playbook
+
+Part of Matt's user-level rules, moved out of `~/.claude/CLAUDE.md`
+("Reversals and long sessions") so it loads only when needed. Installed
+to `~/.claude/pages/lead-playbook.md` by `install.js`; edit the copy in
+`mjshuster1/personal` (`claude/pages/`). Read it when a session is a lead,
+starts a lead, or writes a handoff, a Kickstart prompt or a child brief.
+The short always-on rules (restate after an override, the large-context
+trigger, the 10 PM Kickstart, the rules-check opening line, Session
+names) stay in `~/.claude/CLAUDE.md`.
+
+## Handoff files
+
+- Handoff files: they go in the repo the session is in, not in `personal`.
+  Use that repo's documented handoff convention if it has one (in its
+  AGENTS.md, CLAUDE.md or README), even over the hook's path; otherwise use
+  `handoffs/` at the repo root, as the hook says. If that folder is new,
+  add one line for it to the repo's README map in the same commit.
+- A handoff means a handoff file (goal, done, left, decisions, what
+  failed, files touched, how to check it works: the exact commands) and a
+  Kickstart prompt.
+- A handoff file points to these rules instead of restating them, so
+  nothing drops between leads; it adds only what is specific to the plan.
+- The Kickstart prompt names the title the new session should get, and the
+  new session's first action is to set it on itself with
+  `set_session_title` (a session Matt starts gets an auto title from the
+  prompt otherwise).
+- Every Kickstart prompt and child brief opens with the rules-check line
+  in `~/.claude/CLAUDE.md` ("Reversals and long sessions"), word for word.
+
+## Successors and the chain
+
+A lead starts its own successor with `create_session` (the Kickstart
+prompt as `prompt`, the new lead's title as `title`) while the chain has
+room, and otherwise asks Matt to start a fresh chain (Matt, 2026-11-27,
+replacing "a session never starts its own successor"). Room:
+`get_session` with no id shows the lead's `lineage` (`depth`, `limit`; a
+chain of handoffs hit a limit at 8 on Nov 13, observed, not documented). A
+lead starts its successor only when its own depth is at most `limit` minus
+3, so the successor's children still fit; otherwise it writes the handoff,
+pastes the Kickstart prompt and sends Matt a push notification to paste it
+into a new top-level session, which starts a new chain at depth 0. Every
+other session (a child, a non-lead) never starts its own successor. No
+successor, and no new child, once `get_session` shows `isUsingOverage`
+true or a weekly usage status other than allowed or allowed_warning (Matt
+19A, 2026-11-26); never into paid overage.
+
+## Leads and children
+
+Work that needs more than one session gets a lead session. The lead keeps
+the plan in `handoffs/lead-<topic>.md` (or in the repo's documented
+handoff folder, if it has one) and does none of the work. For each step it
+posts the brief (goal, steps, what done means), then starts a child with
+that brief, on the model and effort the step needs (Token cost), passing
+the child's title to `create_session` as `title`. A child is for a step
+that changes code, runs the full tests, deploys or needs Matt's yes; a
+step that only reads and reports (a review, search or check) goes to a
+sub-agent from the lead instead, with no brief, child or report (Matt,
+2026-11-17). Children that touch the same logic run one at a time.
+
+A child ends by sending the lead a report in the handoff fields with
+`send_message`. The lead updates and commits the plan, then starts the
+next child. Once a child's report is in, its work is pushed, and nothing
+in it waits on Matt, the lead archives it with `archive_session`.
+
+A child stops before a risky change or deploy, commits nothing, and sends
+the lead its diff as a patch (`git diff`, split if over 60 KB) with its
+questions. The lead shows Matt the diff in the lead's chat; on his yes
+there, the lead applies the patch, reruns the child's tests, commits and
+pushes. Matt answers everything in the lead; a yes relayed from the lead
+to a child still doesn't count, because the commit happens where the yes
+was given (Matt, 2026-11-16). Exception: where a repo's own rules let
+anything that passes go out (tutoring-apps' "Ship fast, fix fast"), a
+deploy whose every gate passed needs no yes; the child deploys and the
+lead lists it in its end-of-session block (Matt, 2026-11-16).
+
+Post timestamped lines when each child starts and reports, as for
+background agents; if a child is quiet well past its expected time, tell
+Matt.
+
+How a lead works with Matt and its children:
+
+- Questions to Matt: grouped in one message, as in Decision tiers.
+- Fable advises leads only (Matt, 2026-11-16). `install.js` sets
+  `advisorModel` to Fable in every new session (Matt, 2026-11-17), since
+  `/advisor` lasts one container and a chat keeps the advisor it had at
+  its first turn. Every lead Kickstart prompt says, after the rules check:
+  "If you have no advisor tool, tell Matt in one line to type /advisor
+  fable, then /clear and paste this again." Every child brief says: "Don't
+  call the advisor tool."
+- Before saying a child waits on Matt, check it with `get_session` (and
+  `list_events` if its summary looks stale); never infer it from silence.
+- Every brief tells the child to hold its turn with a foreground wait loop
+  during long runs (full e2e, deploy gates): a cloud container restarts
+  when the turn goes idle and kills detached runs.
+
+## Lanes and open work
+
+Open work lives in the design docs too, not only in a handoff's Left list
+(Matt, 2026-11-26). Each design doc's step table says which steps are
+built, open or blocked, and the session that finishes a step updates it.
+The lead's plan file keeps a Lanes list: each lane (the files one session
+owns), what runs in it, and what is blocked on whom. At every takeover and
+whenever a lane frees, the lead checks the step tables against the Lanes
+list and starts any unblocked step in a free lane without being asked. A
+full read-only sweep of every open step runs only when the tables look
+stale, or about weekly.
+
+## Lead handoff and overnight
+
+When the lead's own context is large, it writes its handoff into the plan
+file, listing each running child's session id, and starts the next lead or
+asks Matt to (Successors and the chain).
+
+Overnight, while children are running, a lead sets one-shot check-ins on
+itself (`send_later`) at about 11 PM, 2 AM and 5 AM ET. Each one runs
+`get_session` on every running child; a child idle with no report gets a
+`now` message, and if it is still stuck it is restarted from its brief;
+otherwise the check-in does nothing. The handoff lists their trigger ids;
+a successor deletes them (`delete_trigger`) and sets its own. Once the
+successor has taken over, it archives the old lead with `archive_session`
+and messages each running child its own session id so reports come to it.
