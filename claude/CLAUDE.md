@@ -77,16 +77,20 @@ advisor lines.
 - Don't use /compact as a cost cut: it adds a full read and can drop early
   instructions.
 - Session names, the same in every repo:
-  - Lead: `Lead N: <Main Topic>`, where `<Main Topic>` is the project in
-    plain title-case words (for example `Tutoring Apps`, `Buyer
+  - Lead: `Lead N (C of T): <Main Topic>`, where `<Main Topic>` is the
+    project in plain title-case words (for example `Tutoring Apps`, `Buyer
     Simulation`), not a file slug. The plan file states it on its first
     line (`Main topic: Tutoring Apps`) so every successor uses the same
     words. N counts leads per plan file, and the plan file's section for
-    that lead is headed `## Lead N`.
+    that lead is headed `## Lead N`. `C of T` is the lead's place in its
+    chain: C is its `lineage` depth plus 1, T is `limit` minus 1 (the last
+    lead that can't start its own successor; lead-playbook, "Successors and
+    the chain"), both from `get_session` with no id; 7 of 7 means this lead
+    asks Matt to start the next one (Matt 15A, 2026-12-03).
   - Child: `Child N.M: <step>`, M counting the children of Lead N. The
     status block row for that child uses `N.M <step>`.
-  - Exactly these forms: the label, a space, the numbers, a colon, a
-    space, then the name. Not "(lead 2)", "Lead 2 -" or "Buyer sim step
+  - Exactly these forms: the label, a space, the numbers (and a lead's
+    `(C of T)`), a colon, a space, then the name. Not "(lead 2)", "Lead 2 -" or "Buyer sim step
     11:". Child titles leave the topic out because children are filed
     under their lead.
 - Pick the model before the job and keep it. Switching models mid-chat

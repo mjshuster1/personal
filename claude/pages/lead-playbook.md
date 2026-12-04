@@ -21,7 +21,9 @@ names) stay in `~/.claude/CLAUDE.md`.
   Kickstart prompt.
 - A handoff file points to these rules instead of restating them, so
   nothing drops between leads; it adds only what is specific to the plan.
-- The Kickstart prompt names the title the new session should get, and the
+- The Kickstart prompt names the title the new session should get (with
+  its `(C of T)` chain count: a successor this lead starts is C+1; one Matt
+  starts as a new chain is `1 of T`), and the
   new session's first action is to set it on itself with
   `set_session_title` (a session Matt starts gets an auto title from the
   prompt otherwise).
