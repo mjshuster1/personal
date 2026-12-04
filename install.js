@@ -53,14 +53,24 @@ function pages() {
   const dst = path.join(home, 'pages');
   fs.rmSync(dst, { recursive: true, force: true });
   if (inPlace) {
+    fs.rmSync(path.join(home, 'hooks', 'personal', 'pages.json'), { force: true });
     fs.symlinkSync(src, dst, process.platform === 'win32' ? 'junction' : 'dir');
     log(`pages linked to ${fwd(src)}`);
     return;
   }
   fs.mkdirSync(dst, { recursive: true });
+  // Git blob hash of each copied page, so et-time.js can tell when one on
+  // main has changed (pagesNote), as rules.sha does for the rules.
+  const shas = {};
   for (const f of fs.readdirSync(src).filter(f => f.endsWith('.md'))) {
     fs.copyFileSync(path.join(src, f), path.join(dst, f));
+    const buf = fs.readFileSync(path.join(src, f));
+    shas[f] = require('crypto').createHash('sha1')
+      .update(Buffer.concat([Buffer.from(`blob ${buf.length}\0`), buf])).digest('hex');
   }
+  const shaFile = path.join(home, 'hooks', 'personal', 'pages.json');
+  fs.mkdirSync(path.dirname(shaFile), { recursive: true });
+  fs.writeFileSync(shaFile, JSON.stringify(shas) + '\n');
   log('pages copied');
 }
 

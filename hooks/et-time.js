@@ -13,6 +13,7 @@
 // Once per session it also compares the rules this container loaded
 // (rules.sha, written by install.js) with claude/CLAUDE.md on main, and if they
 // differ tells Claude to read the current rules from main (see rulesNote).
+// It does the same for the pages under claude/pages (see pagesNote).
 // Reading, not running the installer: a session's permission check refused
 // the installer on Nov 13. Cloud containers are reused,
 // so the setup script's copy can be days old.
@@ -112,6 +113,27 @@ function rulesNote(input) {
   return `Your session rules are out of date: claude/CLAUDE.md on main changed after this container loaded it. Before other work, read the current rules with: curl -s -H 'Accept: application/vnd.github.raw' '${RULES_URL}' Follow them over the rules loaded at session start, and tell Matt in one line that you read the updated rules.`;
 }
 
+// Once per session, beside rulesNote: '' if every page in ~/.claude/pages
+// matches claude/pages on main, the check can't run, or it already ran.
+// pages.json (name -> git blob hash) is written by install.js, absent on
+// in-place installs, whose pages are a link to the clone.
+const PAGES_URL = 'https://api.github.com/repos/mjshuster1/personal/contents/claude/pages?ref=main';
+function pagesNote(input) {
+  let have = null;
+  try { have = JSON.parse(fs.readFileSync(path.join(__dirname, 'pages.json'), 'utf8')); } catch (e) { return ''; }
+  const sp = statePath((input && input.session_id) || 'nosession').replace('ctxwatch', 'pagescheck');
+  if (fs.existsSync(sp)) return '';
+  try { fs.writeFileSync(sp, '1'); } catch (e) {}
+  const r = require('child_process').spawnSync('curl',
+    ['-s', '-m', '4', '-H', 'Accept: application/vnd.github+json', PAGES_URL], { encoding: 'utf8', timeout: 5000 });
+  let list = null; try { list = JSON.parse(r.stdout); } catch (e) {}
+  if (!Array.isArray(list)) return '';
+  const changed = list.filter(f => f.name.endsWith('.md') && have[f.name] !== f.sha).map(f => f.name);
+  if (!changed.length) return '';
+  const raw = (n) => `https://api.github.com/repos/mjshuster1/personal/contents/claude/pages/${n}?ref=main`;
+  return `Your rules pages are out of date: ${changed.join(', ')} in claude/pages on main changed after this container copied them to ~/.claude/pages. When the rules send you to one of those pages, read it from main instead: curl -s -H 'Accept: application/vnd.github.raw' '${raw(changed[0])}' (same URL with the page's name for the others).`;
+}
+
 // Once per session: '' unless the instructions loaded on every message are over
 // SIZE_WARN words: the user-level CLAUDE.md plus the project's CLAUDE.md and
 // AGENTS.md, with their @imports one level deep. Mike's brain broke at about
@@ -154,7 +176,7 @@ try {
   });
   let input = null, extra = '';
   try { if (!process.stdin.isTTY) input = JSON.parse(fs.readFileSync(0, 'utf8')); } catch (e) {}
-  for (const note of [() => contextNote(input, now.getTime()), () => rulesNote(input), () => sizeNote(input)]) {
+  for (const note of [() => contextNote(input, now.getTime()), () => rulesNote(input), () => pagesNote(input), () => sizeNote(input)]) {
     try { const n = note(); if (n) extra = extra ? extra + '\n' + n : n; } catch (e) {}
   }
   process.stdout.write(JSON.stringify({
