@@ -177,12 +177,14 @@ applies, so one practice reads the same wherever it is applied.
 
   ```
   Status (11:15 AM ET):
-  2.3 Deck pay     ▓░░░░  reading           0 min
-  2.2 Growth view  ▓▓▓░░  testing          12 min
-  2.1 Merge stage  ▓▓▓▓░  waiting on you   89 min  (approve the copy.js change in its own session)
+  2.3 Deck pay     [#----]  reading           0 min
+  2.2 Growth view  [###--]  testing          12 min
+  2.1 Merge stage  [####-]  waiting on you   89 min  (approve the copy.js change in its own session)
   ```
 
-  One row each: a short name (`N.M <step>` for a child session), five blocks filled by stage (1 reading,
+  One row each: a short name (`N.M <step>` for a child session), a
+  five-slot bar in brackets, `#` filled and `-` empty (Matt 46A,
+  2026-12-04: shaded blocks were too wide), filled by stage (1 reading,
   2 building, 3 testing, 4 pushing or waiting, 5 done), the stage word,
   minutes running (never a guess at minutes left), and, when it waits on
   Matt, what he needs to do in parentheses. Put the current ET time in
