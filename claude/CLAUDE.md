@@ -297,12 +297,22 @@ end only after that, and say what was tried. A dead end on a side input
 This doesn't override a hard stop: a proxy policy denial, a write that
 needs Matt's yes, or a missing permission or sign-in.
 
-## Pages and drafts: no widows
+## No widows, anywhere
 
-Any HTML page or artifact: body text, list items and card details get
-`text-wrap: pretty`; headings and card titles get `text-wrap: balance`.
-Keep short labels with what they label (wrap the pair in a
-`white-space: nowrap` or `inline-flex` span), and bind separators to the
-item before them with `&nbsp;`. If a render still leaves one word alone on
-a line, join the last two words with `&nbsp;`. Check a phone-width render
-before publishing.
+No text a person sees may end with one word alone on its last line: web
+pages, artifacts, app screens, banners, buttons, notifications, emails
+(Matt, 2026-12-05, after a phone-app banner wrapped "Drive" onto its own
+line).
+
+- HTML: body text, list items and card details get `text-wrap: pretty`;
+  headings and card titles get `text-wrap: balance`. Keep short labels
+  with what they label (wrap the pair in a `white-space: nowrap` or
+  `inline-flex` span), and bind separators to the item before them with
+  `&nbsp;`. If a render still leaves one word alone, join the last two
+  words with `&nbsp;`.
+- Apps and anything that isn't HTML (Android, iOS, notifications, plain
+  text): join the last two words of every multi-word line with a
+  non-breaking space (` `). Do it once in the app's shared text
+  helper so every string gets it, not string by string. If the last two
+  words together are still long, shorten the copy.
+- Check a phone-width render (about 360 px or dp) before shipping.
