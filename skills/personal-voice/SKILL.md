@@ -20,6 +20,7 @@ Matt never writes from authority. In his words: "My style is to be almost purely
 - Thanking someone for a specific thing they did (their time, a doc, an intro) is fine. Grading their work is not.
 - Courtesy that takes pressure off a busy person is fine, especially in a follow-up: "no worries if you haven't had a chance," "if that's ok," "if you don't mind letting me know." Praise, grading and enthusiasm stay out.
 - Lead with the idea. The first sentence says what the thing is.
+- Titles, subject lines and post headers say what the thing is, in plain words. No teaser, no reveal.
 - Use the shortest version that carries the idea. Cut any line whose job is tone rather than content.
 - Questions are concrete and practical ("what's realistic alongside the compliance work"), not invitations to react.
 - Final check: would the recipient read any line as Matt grading, praising, or managing them? If so, cut it.

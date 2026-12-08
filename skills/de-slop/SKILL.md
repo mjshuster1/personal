@@ -64,6 +64,22 @@ These are the ones that survive a first cleanup and still read as machine-writte
 - **Too-clean symmetry.** Every bullet the same length, every paragraph the same weight. Real writing is lumpy.
 - **Clean but generic.** Grammatical, tidy, and about nothing in particular: no number, no named thing, no concrete detail. This is the one most cleanups miss. Put the specifics from the source back in (never invent them). Matter-of-fact is not generic.
 
+### Shape
+
+Tells in how a sentence or paragraph is built, not in its words. They survive a word-level cleanup. Added 2026-12-08; "Matt's catch" marks ones no public list named.
+
+- **Tease, then reveal.** A title or opening line that holds its point back for effect: "X, and the one place it broke." State the point. (Matt's catch.)
+- **Label-colon reveals.** "Where it broke:", "The catch:", "The fix:", "The result:" set up as a payoff. Write the plain sentence. A label for a real section (per `personal-voice`) stays. (Matt's catch.)
+- **Teaser lines.** A short line that only announces the point: "One open question.", "Here's the thing.", "Here's where it gets interesting." Cut it and start with the point.
+- **Self-answered questions.** "What does this mean for you?" then the answer. Make the statement.
+- **One-line paragraphs for drama.** Single-sentence paragraphs used over and over for emphasis. Fold them into the paragraph around them.
+- **Same-shaped paragraphs.** Every paragraph runs claim, proof, wrap-up, at about the same length. Let some be short and some run long.
+- **Recap endings.** A paragraph or section that ends by restating itself. Cut the restatement.
+- **"Y rather than X."** The flipped form of "not X, it's Y." Say the one thing that is true.
+- **Tidy modesty arcs.** A small story told to sound humble: "without my planning it that way." Say what happened. (Matt's catch.)
+
+Sources: Wikipedia, "Signs of AI writing"; E. H. Prybylski, "Current AI tells" (Substack); the aiwg writing-quality "common AI tells" list.
+
 ## Pass 2. Make it sound like Matt
 
 From the voice files you read at the start. The rules that do the most work in a rewrite, all from `personal-voice`:
