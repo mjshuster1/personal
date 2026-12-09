@@ -44,6 +44,7 @@ Edited in the personal repo, under skills/. Installed into every session by the 
   - Use when: A creative choice is left open, or a result feels generic, safe or "typical AI".
   - Try: "Give me five names for the parent portal, and avoid the obvious ones."
   - Rule: Your own rules win. Voice and de-slop still control anything written as you; this only covers choices you left open.
+- monid | Pulls public data through Monid's free tools: YouTube and TikTok transcripts, social search and profiles. Paid tools only with Matt's yes.
 - ai-research-digest | Weekly routine only. Method, scoring rules and source list for the AI research report. Not for normal sessions. | routine only
   - Use when: Only the weekly AI research routine uses it.
   - Does: Holds the method, scoring rules and source list for the weekly report emailed to you.
