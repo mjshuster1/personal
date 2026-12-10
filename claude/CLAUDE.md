@@ -58,6 +58,15 @@ advisor lines.
   it). Don't ask first: the cache is warm now and cold tomorrow. The hook
   repeats its line only after substantial growth; overwrite the same file
   then.
+- **A lead hands off; it never runs on compaction** (Matt 89A,
+  2026-12-09). It hands off at whichever comes first: after the day's
+  last deploy train or about 10 PM ET, or when the time hook reports about
+  400k tokens. If the chat compacts anyway, it hands off at the next quiet
+  point that same day: one compaction is the signal, not a count. The
+  handoff file (playbook, "Handoff files") lists the children still
+  running, the questions waiting on Matt and the day's overrule list. The
+  lead starts its successor itself and pastes the Kickstart prompt as a
+  backup.
 - After 10 PM ET, once per session, at the end of a finished task, paste a
   Kickstart prompt in a copy-paste block so tomorrow starts fresh instead
   of reheating a cold chat; write a handoff file too only if work is left
