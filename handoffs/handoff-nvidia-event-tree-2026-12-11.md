@@ -1,11 +1,11 @@
-# Handoff: Nvidia event tree (written Fri Dec 11, 2026, 8:30 AM ET)
+# Handoff: Nvidia event tree (written Fri Dec 11, 2026, 8:23 AM ET)
 
 ## Goal
 
 Matt is deciding whether and when to put $10,000 into Nvidia (NVDA). The event
 tree page models what happens next, with odds and priced outcomes:
 https://claude.ai/artifact/8M7xcS8DJikAz4xtmM4Aht (single file; read it with
-read_artifact to edit; version 1796995387-e5d3 as of this update).
+read_artifact to edit). Handoff format and rules: ~/.claude/pages/lead-playbook.md.
 
 ## State as of Dec 11
 
@@ -22,12 +22,37 @@ Model (one year): Clean break 22% $174-$213; Slow grind 32% $125-$154; Company
 implicated 16% $95-$122; AI spending turns 30% $76-$127. Weighted ~$135, 54% odds
 higher. Two years: 22/28/14/36, weighted ~$150, 56%.
 
+## Done
+
+- Three research agents (filing and price, hearings and CEO status, market backdrop).
+- Rebuilt the page: added a scorecard of the Nov 20 calls, a new dated sequence,
+  four outcomes instead of five (Huang returns happened), all price ranges re-derived.
+
 ## Left
 
 1. Ask Matt whether he bought a tranche after the Nov 17 earnings (unknown).
 2. After Dec 17 (Lutnick at Senate Banking, reported; Micron earnings; defense bill
    chip rules): re-check the year-end fork and the "implicated" odds.
 3. Late February: Q4 results vs the $130B guide.
+
+## Decisions
+
+- Four outcomes, with the CEO question as a fork; shown to Matt as a draft for review.
+- Research agents on Sonnet; the model and the page on the main model.
+
+## What failed
+
+- curl to sec.gov returns 403 (undeclared automated tool); WebFetch read parts of the 10-Q.
+- stockanalysis.com shows FY2029 estimates only to paying users.
+
+## Files touched
+
+- The artifact above (index.html only). This handoff file.
+
+## How to check it works
+
+- Open the page URL; at 360px wide the readout shows about $135 and 54% on the
+  one-year view, and about $150 and 56% on the two-year view, at a price of $125.57.
 
 ## Unverified
 
@@ -39,5 +64,5 @@ higher. Two years: 22/28/14/36, weighted ~$150, 56%.
 ```
 First, check that ~/.claude/CLAUDE.md contains 'Session names'. If it doesn't, Matt's rules aren't installed in this environment: tell Matt in one line before any other work.
 
-Read handoffs/handoff-nvidia-event-tree-2026-12-11.md in mjshuster1/personal. I'm deciding when to buy Nvidia. First action: check the news since Dec 11 (Lutnick's Senate hearing, the defense bill chip rules, the share price) against the model, then update the odds and republish the page at https://claude.ai/artifact/8M7xcS8DJikAz4xtmM4Aht.
+Set this session's title to "Nvidia Event Tree: Post-Hearing Update" with set_session_title. Then read handoffs/handoff-nvidia-event-tree-2026-12-11.md in mjshuster1/personal. I'm deciding when to buy Nvidia. First action: check the news since Dec 11 (Lutnick's Senate hearing, the defense bill chip rules, the share price) against the model, then update the odds and republish the page at https://claude.ai/artifact/8M7xcS8DJikAz4xtmM4Aht.
 ```
