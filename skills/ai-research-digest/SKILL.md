@@ -1,7 +1,6 @@
 ---
 name: ai-research-digest
 description: "Weekly scheduled routine only. Researches new AI patterns and tools from a fixed source list and writes a short report to research/. Do not use in normal sessions."
-disable-model-invocation: true
 ---
 
 Run once per week, unattended. Read-only on the web, write only inside `research/`. Never apply a suggestion. No em dashes anywhere.
