@@ -107,7 +107,7 @@ so a line in any other shape stops the build.
 
 ## 2026-10-23
 
-- in force | Try the other routes before calling a source blocked | A site's own 403 is not a policy denial. Try WebFetch, then r.jina.ai, before reporting a block. | claude/pages/cloud-sessions.md; claude/CLAUDE.md, Dead ends | Your setup | Added after agents reported sites as blocked that a second route could read. A 403 from the proxy is the real denial and gets reported, not routed around.
+- in force | Try the other routes before calling a source blocked | A site's own 403 is not a policy denial. Try WebFetch, then Composio's web scrape, before reporting a block. | claude/pages/cloud-sessions.md; claude/CLAUDE.md, Dead ends | Your setup | Added after agents reported sites as blocked that a second route could read. A 403 from the proxy is the real denial and gets reported, not routed around.
 - in force | Run de-slop on any draft written as you before showing it | Load personal-voice, draft, run de-slop, then show it. The banned words apply to Claude's writing, not yours. | claude/CLAUDE.md, Writing as Matt, and email; skills/personal-voice; skills/de-slop | Your setup | Set in the Oct 23 voice audit, which found mistakes came from rules not reaching the session (an empty gtm-vault folder in cloud sessions), not from rules in the wrong place. Cuepri sessions now attach gtm-vault or stop.
 
 ## 2026-10-22
@@ -153,7 +153,7 @@ so a line in any other shape stops the build.
 
 ## 2026-09-27
 
-- in force | Check a host is reachable before spawning a web agent | One curl call first; a 403 or 000 is a policy denial to report, not to retry. WebSearch works regardless of the network setting. | claude/pages/cloud-sessions.md | Your setup | First written into the venture repo after agents hit blocked hosts, then moved to the user level on Oct 4. When WebFetch is blocked, curl and r.jina.ai can still read public pages.
+- in force | Check a host is reachable before spawning a web agent | One curl call first; a 403 or 000 is a policy denial to report, not to retry. WebSearch works regardless of the network setting. | claude/pages/cloud-sessions.md | Your setup | First written into the venture repo after agents hit blocked hosts, then moved to the user level on Oct 4. When WebFetch is blocked, curl and Composio's web scrape can still read public pages.
 
 ## 2026-09-17
 

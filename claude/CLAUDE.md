@@ -291,7 +291,7 @@ take in himself. Stated 2026-11-16.
 
 Before a cloud session reads the web, spawns an agent that needs it, or
 creates a cloud environment, read `~/.claude/pages/cloud-sessions.md`
-(which tools follow the network setting, the `r.jina.ai` key, how to check
+(which tools follow the network setting, reading blocked pages through Composio, how to check
 reachability, what a new environment needs). A 403 or `000` from the proxy
 is a policy denial: report the blocked host to Matt; don't retry, route
 around it, or switch to a pricier model.

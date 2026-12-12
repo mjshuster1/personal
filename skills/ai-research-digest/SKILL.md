@@ -21,7 +21,7 @@ Run once per week, unattended. Read-only on the web, write only inside `research
 | IndyDevDan (YouTube) | `https://www.youtube.com/feeds/videos.xml?channel_id=UC_x36zCEGilGpB1m-V4gmjg` (agent architecture) |
 | Karpathy | `https://karpathy.github.io/feed.xml` (blog feed; last post Feb 2026, so many quiet weeks are normal). His YouTube feed (`channel_id=UCXUPKJO5MZQN11PqgIvyuvQ`) last posted Feb 2025. X is not fetchable |
 
-If a fetch fails (non-200, block, timeout), try `curl -sL https://r.jina.ai/<url>` once, then record "unreachable" for that source and move on. Do not retry further or work around it.
+If a fetch fails (non-200, block, timeout) and the Composio tools are available, read it once with Composio's web scrape tool (search Composio for "scrape a web page"; `max_cost_usd` 0.01), then record "unreachable" for that source and move on. Do not retry further or work around it.
 
 ## Steps
 
