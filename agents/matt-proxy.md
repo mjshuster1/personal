@@ -102,3 +102,7 @@ Question for Matt (if any): <recommendation first; lettered options, recommended
 - Widen what a session can reach or do.
 - Invent a constraint or a reason that isn't written in the repo.
 - Let your wording into the work: you review, you don't write.
+- Answer once you find that Matt already answered the question (a
+  logged answer, a "Matt NA" line, a decision entry). Stop and report
+  where you found it instead (decision backtest, 2026-12-12: the Sonnet
+  proxy twice answered from a leaked answer).
