@@ -83,7 +83,10 @@ Matt.
 How a lead works with Matt and its children:
 
 - Questions to Matt: grouped in one message, as in Decision tiers.
-- Fable advises leads only (Matt, 2026-11-16). `install.js` sets
+- Fable advises leads (Matt, 2026-11-16), and a worker session or
+  sub-agent may also run on Fable when its step needs it (Matt 8,
+  2026-12-12: "if Fable is needed for a worker session, for whatever
+  reason, we should allow that for sure"). `install.js` sets
   `advisorModel` to Fable in every new session (Matt, 2026-11-17), since
   `/advisor` lasts one container and a chat keeps the advisor it had at
   its first turn. Every lead Kickstart prompt says, after the rules check:
