@@ -135,6 +135,13 @@ classes were backtested in tutoring-apps (2026-11-16).
   stated (in this file, the repo's rules or its decisions log), say so in
   one sentence, quoting the earlier line, before doing it. Then do what he
   asks; if it crosses a hard line, stop and ask first (tier 3).
+- **When the lead and matt-proxy differ**, the call goes to Matt as tier
+  2, whatever its class: they miss the same calls when they agree, so a
+  split is the sign that a call needs him (decision backtest, 2026-12-13).
+- **Check each question before it goes to Matt:** the options are fair to
+  each other, the choice he'd likely want isn't missing, and it reads in
+  plain words. When he answers with a reason, log the reason beside his
+  letter.
 - **Questions to Matt** go together in one message, not one by one as they
   come up: each with the recommendation first, plain words, lettered
   options with the recommended one marked, numbered so he can answer
