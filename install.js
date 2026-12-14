@@ -74,53 +74,53 @@ function pages() {
   log('pages copied');
 }
 
-function hooks() {
-  let script = path.join(repo, 'hooks', 'et-time.js');
+// Copies a hook script into ~/.claude/hooks/personal/ (cloud) or points at
+// the clone (in place), and registers it for one event, replacing its own
+// earlier entry and leaving every other hook alone.
+function register(event, name, matcher) {
+  let script = path.join(repo, 'hooks', name);
   if (!inPlace) {
     const dir = path.join(home, 'hooks', 'personal');
     fs.mkdirSync(dir, { recursive: true });
-    fs.copyFileSync(script, path.join(dir, 'et-time.js'));
-    script = path.join(dir, 'et-time.js');
+    fs.copyFileSync(script, path.join(dir, name));
+    script = path.join(dir, name);
   }
   const file = path.join(home, 'settings.json');
   let s = {};
   if (fs.existsSync(file)) {
     try { s = JSON.parse(fs.readFileSync(file, 'utf8')); }
-    catch (e) { log(`settings.json didn't parse, hooks not registered: ${e.message}`); return; }
+    catch (e) { log(`settings.json didn't parse, ${name} not registered: ${e.message}`); return null; }
   }
   s.hooks = s.hooks || {};
-  const groups = (s.hooks.UserPromptSubmit || [])
-    .map(g => ({ ...g, hooks: (g.hooks || []).filter(h => !String(h.command || '').includes('et-time.js')) }))
+  const groups = (s.hooks[event] || [])
+    .map(g => ({ ...g, hooks: (g.hooks || []).filter(h => !String(h.command || '').includes(name)) }))
     .filter(g => g.hooks.length);
-  groups.push({ hooks: [{ type: 'command', command: `node "${fwd(script)}"`, timeout: 10 }] });
-  s.hooks.UserPromptSubmit = groups;
+  groups.push({ ...(matcher ? { matcher } : {}), hooks: [{ type: 'command', command: `node "${fwd(script)}"`, timeout: 10 }] });
+  s.hooks[event] = groups;
   fs.writeFileSync(file, JSON.stringify(s, null, 2) + '\n');
-  log(`hooks registered: ${fwd(script)}`);
+  log(`${event} hook registered: ${fwd(script)}`);
+  return s;
 }
 
-// Composio tools Matt wants without a prompt. Merged into permissions.allow,
-// never replacing rules already there. MULTI_EXECUTE_TOOL also runs writes;
-// the read-only rule lives in skills/google-accounts and the routines'
-// own rules. Still used by cuepri-workspace's HubSpot bulk updates.
-const ALLOW = [
-  'mcp__Composio__COMPOSIO_SEARCH_TOOLS',
-  'mcp__Composio__COMPOSIO_GET_TOOL_SCHEMAS',
-  'mcp__Composio__COMPOSIO_MANAGE_CONNECTIONS',
-  'mcp__Composio__COMPOSIO_MULTI_EXECUTE_TOOL',
-];
+function hooks() { register('UserPromptSubmit', 'et-time.js'); }
 
-function permissions() {
-  const file = path.join(home, 'settings.json');
-  let s = {};
-  if (fs.existsSync(file)) {
-    try { s = JSON.parse(fs.readFileSync(file, 'utf8')); }
-    catch (e) { log(`settings.json didn't parse, permissions not set: ${e.message}`); return; }
-  }
-  s.permissions = s.permissions || {};
-  const cur = s.permissions.allow || [];
-  s.permissions.allow = [...cur, ...ALLOW.filter(r => !cur.includes(r))];
-  fs.writeFileSync(file, JSON.stringify(s, null, 2) + '\n');
-  log(`permissions allow: ${ALLOW.length} Composio tools`);
+// Composio without prompts for reads (Matt, 2026-12-14: "be careful with
+// tools that need write permissions, but I'm not too concerned about ones
+// that need read"). hooks/composio-guard.js decides, under any server name a
+// session gives Composio, so no connector ID is written down: search, tool
+// lookup and connection links pass; the run-a-tool action passes only for
+// reads, and writes go to the normal permission check. Older installs put
+// allow rules for these tools in settings.json (the run-a-tool one let writes
+// through); they are taken out here so the hook is the one place that decides.
+const COMPOSIO = 'mcp__.*__COMPOSIO_(SEARCH_TOOLS|GET_TOOL_SCHEMAS|MANAGE_CONNECTIONS|MULTI_EXECUTE_TOOL)';
+
+function composio() {
+  const s = register('PreToolUse', 'composio-guard.js', COMPOSIO);
+  if (!s || !s.permissions || !s.permissions.allow) return;
+  const old = new RegExp(`^${COMPOSIO}$`);
+  s.permissions.allow = s.permissions.allow.filter(r => !old.test(r));
+  fs.writeFileSync(path.join(home, 'settings.json'), JSON.stringify(s, null, 2) + '\n');
+  log('old Composio allow rules removed');
 }
 
 // Fable as the advisor in every new session (Matt, 2026-11-17). /advisor only
@@ -150,7 +150,7 @@ function agents() {
   log('agents copied');
 }
 
-for (const step of [rules, pages, hooks, permissions, advisor, agents]) {
+for (const step of [rules, pages, hooks, composio, advisor, agents]) {
   try { fs.mkdirSync(home, { recursive: true }); step(); }
   catch (e) { log(`${step.name} failed: ${e.message}`); }
 }
