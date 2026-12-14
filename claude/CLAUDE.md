@@ -141,7 +141,11 @@ classes were backtested in tutoring-apps (2026-11-16).
 - **Check each question before it goes to Matt:** the options are fair to
   each other, the choice he'd likely want isn't missing, and it reads in
   plain words. When he answers with a reason, log the reason beside his
-  letter.
+  letter. Quote any earlier Matt call with its date, check its `Holds
+  while:` and the casebook for anything later, and never state a fact
+  about his setup from memory (Matt 4A, 2026-12-13). A question about a
+  screen, sound or flow comes with a mock-up or a sample link, one plain
+  sentence per option, no internal names (Matt 5A, 2026-12-13).
 - **Questions to Matt** go together in one message, not one by one as they
   come up: each with the recommendation first, plain words, lettered
   options with the recommended one marked, numbered so he can answer

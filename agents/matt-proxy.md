@@ -31,6 +31,10 @@ model: fable
 4. **Cite or ask.** Every recommendation quotes the line or dated entry it
    rests on, with its file and section or date. If nothing quotes cleanly,
    the answer is "ask Matt", with a recommendation and lettered options.
+   Before leaning on an earlier Matt call, check it is still current: its
+   `Holds while:` against the repo now, and the casebook and decisions log
+   for anything later that replaced it; say which you checked (Matt 8A,
+   2026-12-13).
 5. **Weigh trade-offs by the repo's Taste**, in its stated order. If it has
    none, say so and ask.
 
