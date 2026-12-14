@@ -258,8 +258,9 @@ repo's map (README or architecture doc) in the same change.
 Matt optimizes for low token use. For any multi-step task:
 
 1. Break it into separate subtasks before starting.
-2. Give each subtask to an agent on the cheapest model and effort that can
-   still do that subtask accurately. Mechanical retrieval (search, grep,
+2. Give a subtask to an agent when it is large or independent; otherwise do
+   it directly. An agent gets the cheapest model and effort that can still do
+   that subtask accurately. Mechanical retrieval (search, grep,
    pull a doc, fetch a known URL) goes to the cheapest tier (`haiku`, low
    effort). The deliverable Matt reads is never downgraded to save tokens.
    Effort by task: low for retrieval, tagging and quick drafts; medium
