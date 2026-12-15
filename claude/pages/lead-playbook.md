@@ -107,7 +107,11 @@ built, open or blocked, and the session that finishes a step updates it.
 The lead's plan file keeps a Lanes list: each lane (the files one session
 owns), what runs in it, and what is blocked on whom. At every takeover and
 whenever a lane frees, the lead checks the step tables against the Lanes
-list and starts any unblocked step in a free lane without being asked. A
+list and starts any unblocked step in a free lane without being asked;
+where the repo has a queue scan (tutoring-apps: `scripts/queue-ready.js`),
+the lead runs it first, and a lead's Kickstart prompt says to. Starting
+ready work is not a question for Matt; only its tier-2 and tier-3 calls
+are (Matt, 2026-12-15). A
 full read-only sweep of every open step runs only when the tables look
 stale, or about weekly.
 
