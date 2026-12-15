@@ -34,6 +34,14 @@ own computer, connect to it (`request_computer_folder`); if that isn't
 possible, give him one plain sentence to say to a Claude session on that
 machine.
 
+Never hand Matt a piece of text to insert into something larger (a skill,
+instructions, an email draft, a doc, a page) where he has to find the right
+spot (Matt, 2026-12-15: "I want the whole... I don't trust myself finding
+the exact right spot"). Work on a paragraph alone while it's being
+workshopped, but when it's time to paste, give the whole text, start to
+finish, ready to replace what's there. If you don't have the current whole
+text, ask him to paste it first.
+
 ## Product facts in replies
 
 Before stating what a product or vendor can do (features, plans, prices,
