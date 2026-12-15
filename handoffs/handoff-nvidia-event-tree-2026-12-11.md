@@ -1,4 +1,4 @@
-# Handoff: Nvidia event tree (written Fri Dec 11, 2026, 8:23 AM ET)
+# Handoff: Nvidia event tree (written Fri Dec 11, 2026; updated Tue Dec 15, 4:57 PM ET)
 
 ## Goal
 
@@ -22,6 +22,15 @@ Model (one year): Clean break 22% $174-$213; Slow grind 32% $125-$154; Company
 implicated 16% $95-$122; AI spending turns 30% $76-$127. Weighted ~$135, 54% odds
 higher. Two years: 22/28/14/36, weighted ~$150, 56%.
 
+## Dec 15 update (supersedes the model below where they differ)
+
+- Close $119.22, new 52-week low. Evercore cut to $151 (neocloud 2028 revenue $64B vs $177B),
+  BofA to $180. Reuters: China shipments of four products suspended. Rental model abroad
+  reported by Bloomberg/Reuters. NDAA rule failed 197-224 Dec 10; retry before Jan 3.
+  Lutnick public hearing Dec 17; Micron reports Dec 17 after the close.
+- One year: Clean 19% $171-$209; Grind 32% $119-$147; Implicated 16% $95-$122; AI turns 33%
+  $76-$127. Weighted ~$130, 57%. Two years: 19/28/14/39, ~$145, 62%.
+
 ## Done
 
 - Three research agents (filing and price, hearings and CEO status, market backdrop).
@@ -30,7 +39,7 @@ higher. Two years: 22/28/14/36, weighted ~$150, 56%.
 
 ## Left
 
-1. Ask Matt whether he bought a tranche after the Nov 17 earnings (unknown).
+1. Matt has not said whether he bought a tranche after Nov 17 (asked Dec 11, no answer).
 2. After Dec 17 (Lutnick at Senate Banking, reported; Micron earnings; defense bill
    chip rules): re-check the year-end fork and the "implicated" odds.
 3. Late February: Q4 results vs the $130B guide.
@@ -51,13 +60,12 @@ higher. Two years: 22/28/14/36, weighted ~$150, 56%.
 
 ## How to check it works
 
-- Open the page URL; at 360px wide the readout shows about $135 and 54% on the
-  one-year view, and about $150 and 56% on the two-year view, at a price of $125.57.
+- Open the page URL; at 360px wide the readout shows about $130 and 57% on the
+  one-year view, and about $145 and 62% on the two-year view, at a price of $119.22.
 
 ## Unverified
 
-- Nvidia ending sales to regional clouds abroad (search summary only; kept out of prices).
-- Dec 17 Lutnick date (lower-tier outlet).
+- Evercore and BofA cut details, Lutnick hearing format (search summaries).
 
 ## Kickstart prompt
 
