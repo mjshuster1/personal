@@ -123,5 +123,8 @@ itself (`send_later`) at about 11 PM, 2 AM and 5 AM ET. Each one runs
 `now` message, and if it is still stuck it is restarted from its brief;
 otherwise the check-in does nothing. The handoff lists their trigger ids;
 a successor deletes them (`delete_trigger`) and sets its own. Once the
-successor has taken over, it archives the old lead with `archive_session`
-and messages each running child its own session id so reports come to it.
+successor has taken over, it first messages each running child its own
+session id so reports come to it, then archives the old lead with
+`archive_session`. Every child brief names the lead's session id to report
+to, not only "@parent": a child's "@parent" stays the lead that started it,
+and an archived lead never reads it (drafter snag 15, 2026-12-15).

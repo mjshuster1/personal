@@ -65,7 +65,9 @@ advisor lines.
   block in that same reply (the file keeps a copy; the reply always shows
   it). Don't ask first: the cache is warm now and cold tomorrow. The hook
   repeats its line only after substantial growth; overwrite the same file
-  then.
+  then. An unattended scheduled job whose skill says it commits nothing
+  (draft-buddy, voice-kit, read-notes, art-library) skips this: no handoff
+  file, it ends with its one-line result (Matt, 2026-12-15).
 - **A lead hands off; it never runs on compaction** (Matt 89A,
   2026-12-09). It hands off at whichever comes first: after the day's
   last deploy train or about 10 PM ET, or when the time hook reports about
