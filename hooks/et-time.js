@@ -54,7 +54,13 @@ function lastTurn(text) {
     const u = m.usage, cc = u.cache_creation || {};
     const t = (cc.ephemeral_1h_input_tokens || 0) > 0 ? '1h' : (cc.ephemeral_5m_input_tokens || 0) > 0 ? '5m' : null;
     if (!found) {
-      const ctx = (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+      // A turn that called the advisor sums several passes in its top-level usage (Claude's,
+      // the advisor's read of the whole chat, Claude's again), about double the real context:
+      // a false 401k at a real 200k handed Lead 141 off early (2026-12-15). Use Claude's own
+      // last pass when the turn lists its passes.
+      const own = Array.isArray(u.iterations) ? u.iterations.filter(x => x && x.type === 'message').pop() : null;
+      const src = own || u;
+      const ctx = (src.input_tokens || 0) + (src.cache_read_input_tokens || 0) + (src.cache_creation_input_tokens || 0);
       const ts = Date.parse(d.timestamp);
       if (!isFinite(ts) || !ctx) continue;
       found = { ctx, ts };
