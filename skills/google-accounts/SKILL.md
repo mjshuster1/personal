@@ -52,7 +52,7 @@ makes a new id (unverified). That's why rule 2 still confirms the account from t
 4. **Read only unless Matt asks for more in the same request.** No draft,
    label, archive, delete, share, move or event change. Send only when
    Matt asks for that send in the current conversation, or an approved
-   skill names the recipient and the send (`sick-day`). Never create a
+   skill names the recipient and the send (`sick-day`, `ai-research-digest`). Never create a
    Gmail draft; email drafts go in chat.
 5. **Search results are previews.** Gmail `search_threads` shows only the
    oldest messages of each thread; read the thread with `get_thread`
