@@ -1,6 +1,6 @@
 ---
 name: document-review
-description: Review a document in four passes, always in this order - substance, slop, bloat, clarity - plus an optional deep review (goals, section jobs, reverse outline, sentence by sentence) for documents that drive a decision. Use whenever Matt asks to review, audit, critique, tighten, edit, or give feedback on a document, draft, memo, email, proposal, deck text, one-pager, or page, in any project.
+description: "Review a document in four passes (substance, slop, bloat, clarity), plus an optional deep review for documents that drive a decision. Use whenever Matt asks to review, critique, tighten or edit a document, draft, memo, email, proposal or page."
 ---
 
 # Document review

@@ -1,6 +1,6 @@
 ---
 name: reader-sim
-description: Simulate busy real-world readers getting an email for the first time, to test whether it lands before it goes out. Simulated readers see it in a phone inbox among other mail, get one screen at a time only when they scroll, run on a time budget, can be interrupted, then take a memory quiz. Scores each version (original, rewrite, a tight control) on comprehension, must-know items, and how far readers got. Use when Matt asks to "simulate readers", "run the reader sim", "test this email on directors", "would a busy [role] get this", or wants to know how far a reader gets before it's too much. Ships with an example audience of behavioral health clinical directors; any audience works.
+description: "Simulate busy readers getting an email for the first time (phone inbox, one screen at a time, time budget, interruptions, memory quiz) and score versions on comprehension and how far readers got. Use when Matt asks to simulate readers or test whether an email lands."
 ---
 
 # Reader sim

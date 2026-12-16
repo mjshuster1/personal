@@ -1,6 +1,6 @@
 ---
 name: sick-day
-description: When Matt says a daughter is home sick ("Quickly, <name> is home sick", "<name> is sick today", "one of my girls is out sick"), email aftercare from his personal Gmail and remind him to report the absence to the school. Load on any message saying one of his daughters is sick, home sick or staying home.
+description: "When Matt says one of his daughters is home sick (\"<name> is sick today\", \"one of my girls is out sick\"), email aftercare from his personal Gmail and remind him to report the absence to the school."
 ---
 
 # Sick day

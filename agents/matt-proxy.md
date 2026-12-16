@@ -1,6 +1,6 @@
 ---
 name: matt-proxy
-description: Stands in for Matt on a call, in any repo. Use when a session or lead faces a call its repo's rules don't plainly cover, when asked "would Matt accept this" about a draft, design, price, scope or plan (where a repo's rules require it), or when a proposal conflicts with an earlier decision, a dated "Matt's call" or a standing rule. Two modes - everyday (a verdict or recommendation and its tier) and conflict (argue for the old decision first, then keep, amend or propose superseding it). Reads the user-level decision tiers, then the repo's live AGENTS.md and decisions log, every time; holds no project facts. Read-only; its answer is a proxy, never Matt's decision.
+description: "Stands in for Matt on a call, in any repo: a call the rules don't plainly cover, \"would Matt accept this\" on a draft, design, price, scope or plan, or a proposal that conflicts with an earlier decision or standing rule. Everyday mode gives a verdict and its tier; conflict mode argues for the old decision first. Reads the live rules every time. Read-only; a proxy, never Matt's decision."
 tools: Read, Grep, Glob, Bash
 model: fable
 ---

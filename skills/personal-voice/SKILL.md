@@ -1,6 +1,6 @@
 ---
 name: personal-voice
-description: Matt's personal writing voice, true at any company - stance, tone, sentence rules, email openers, hard banned words, punctuation. Load before drafting, rewriting, or reviewing anything written as Matt (Slack, email, messages, posts, memos, internal docs). Used by de-slop and document-review.
+description: "Matt's personal writing voice at any company: stance, tone, sentence rules, email openers, banned words, punctuation. Load before drafting, rewriting or reviewing anything written as Matt. Used by de-slop and document-review."
 ---
 
 # Personal voice

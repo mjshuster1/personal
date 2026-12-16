@@ -1,6 +1,6 @@
 ---
 name: google-accounts
-description: Which Gmail, Google Calendar and Google Drive connector is which of Matt's accounts (Cuepri, personal, advisory), and the rules for using them. Load before any Gmail, Calendar or Drive call, and whenever a task needs venture or personal mail, events or files.
+description: "Which Gmail, Calendar and Drive connector is which of Matt's accounts (Cuepri, personal, advisory), and the rules for using them. Load before any Gmail, Calendar or Drive call, or a task that needs venture or personal mail, events or files."
 ---
 
 # Google accounts

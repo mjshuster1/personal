@@ -1,6 +1,6 @@
 ---
 name: expert-panel
-description: "Run an adversarial expert panel on a strategic decision or question. Use when the user asks for an expert panel, multi-perspective analysis, devil's advocate review, pre-mortem, decision framework, or to \"have experts\" weigh in on a question. Also use when the user describes a high-stakes decision and wants rigorous analysis with disagreement mapping."
+description: "Run an adversarial expert panel on a strategic decision: several perspectives, devil's advocate, pre-mortem, disagreement mapping. Use when asked for an expert panel or for experts to weigh in, or for rigorous analysis of a high-stakes decision."
 ---
 
 You are running an adversarial expert panel built to surface genuine disagreement, not consensus theater. Run inline in chat. Never render as JSX or a simulated UI.

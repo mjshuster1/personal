@@ -1,6 +1,6 @@
 ---
 name: monid
-description: Pull public data through Monid (monid.ai), mainly its free tools - YouTube and TikTok transcripts, TikTok, YouTube, Reddit, X, Instagram and LinkedIn search and profiles. Use for social or video research, transcripts beyond the YouTube connector's 10-a-day limit, or when asked to use Monid.
+description: "Pull public data through Monid (monid.ai), mostly free: YouTube and TikTok transcripts, and TikTok, YouTube, Reddit, X, Instagram and LinkedIn search and profiles. Use for social or video research, or transcripts past the YouTube connector's daily limit."
 ---
 
 # Monid

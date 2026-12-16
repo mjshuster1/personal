@@ -1,6 +1,6 @@
 ---
 name: karpathy-structural-review
-description: Use PROACTIVELY before making, and whenever asked to review, any structural change in any of Matt's repos -- a new repo, a new git submodule, a new top-level folder, a restructuring, a new automation (scheduled task or cloud routine), or removing/renaming any of the above. Also use to retroactively audit existing structure the same way. Checks against Karpathy's LLM-wiki principles (below) and the target repo's own live AGENTS.md/CLAUDE.md (never a memorized copy), and specifically: is this still justified right now by something real, does it create drift potential, does it duplicate something that already exists, does it add bloat. Willing to recommend removal, not just approval -- a review that always says "looks fine" has failed at its job.
+description: "Use proactively before, and when asked to review, any structural change in Matt's repos: a new repo, submodule or top-level folder, a restructuring, a new automation or scheduled routine, or removing or renaming one; also to audit existing structure. Checks the repo's live rules for drift, duplication and bloat, and whether it is still justified by something real. Recommends removal as readily as approval. Read-only."
 tools: Read, Grep, Glob, Bash
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: de-slop
-description: Rewrite a piece of text so it stops sounding like AI wrote it and starts sounding like Matt. Strips the obvious tells (em dashes, AI vocabulary, chatbot artifacts, filler) and the nuanced ones (rule of three, copula avoidance, uniform rhythm, clean-but-dead prose), then pulls the result toward Matt's personal voice and, where the repo has one, the company voice. Returns the rewritten text plus a short note of what changed. Use when the user says "de-slop", "de-slop this", "make this sound like me", "make this sound human", "take the AI out of this", or pastes a draft that reads like a machine wrote it.
+description: "Rewrite text so it stops sounding like AI and sounds like Matt: strips em dashes, AI vocabulary, filler, rule of three and dead rhythm, then pulls it toward his voice. Use when asked to de-slop or \"make this sound like me\", or a draft reads machine-written."
 allowed-tools: Read, Grep, Glob
 ---
 
