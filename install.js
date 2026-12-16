@@ -139,6 +139,23 @@ function advisor() {
   log('advisor: fable');
 }
 
+// Synced claude.ai plugins Matt doesn't use in any repo, off in every
+// session (Matt 2A, 2026-12-16). A repo can turn one back on in its own
+// .claude/settings.json.
+const PLUGINS_OFF = ['cold-email', 'cowork-plugin-management', 'slack-by-salesforce', 'route-probe'];
+function plugins() {
+  const file = path.join(home, 'settings.json');
+  let s = {};
+  if (fs.existsSync(file)) {
+    try { s = JSON.parse(fs.readFileSync(file, 'utf8')); }
+    catch (e) { log(`settings.json didn't parse, plugins not set: ${e.message}`); return; }
+  }
+  s.enabledPlugins = s.enabledPlugins || {};
+  for (const p of PLUGINS_OFF) s.enabledPlugins[`${p}@synced`] = false;
+  fs.writeFileSync(file, JSON.stringify(s, null, 2) + '\n');
+  log(`plugins off: ${PLUGINS_OFF.join(', ')}`);
+}
+
 function agents() {
   if (inPlace) return;
   const src = path.join(repo, 'agents');
@@ -150,7 +167,7 @@ function agents() {
   log('agents copied');
 }
 
-for (const step of [rules, pages, hooks, composio, advisor, agents]) {
+for (const step of [rules, pages, hooks, composio, advisor, plugins, agents]) {
   try { fs.mkdirSync(home, { recursive: true }); step(); }
   catch (e) { log(`${step.name} failed: ${e.message}`); }
 }
