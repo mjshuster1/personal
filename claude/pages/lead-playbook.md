@@ -6,8 +6,30 @@ to `~/.claude/pages/lead-playbook.md` by `install.js`; edit the copy in
 `mjshuster1/personal` (`claude/pages/`). Read it when a session is a lead,
 starts a lead, or writes a handoff, a Kickstart prompt or a child brief.
 The short always-on rules (restate after an override, the large-context
-trigger, the 10 PM Kickstart, the rules-check opening line, Session
-names) stay in `~/.claude/CLAUDE.md`.
+trigger, the 10 PM Kickstart, the rules-check opening line, the Session
+name forms) stay in `~/.claude/CLAUDE.md`.
+
+## Session names
+
+A lead is `Lead N (C of T): <Main Topic>`. N counts leads per plan file,
+and the plan file's section for that lead is headed `## Lead N`. `C of T`
+is the lead's place in its chain: C is its `lineage` depth plus 1, T is
+`limit` minus 1 (the last lead that can't start its own successor;
+Successors and the chain), both from `get_session` with no id; 7 of 7
+means this lead asks Matt to start the next one (Matt 15A, 2026-12-03).
+Not "(lead 2)", "Lead 2 -" or "Buyer sim step 11:". Child titles leave the
+topic out because children are filed under their lead.
+
+## When a lead hands off
+
+A lead hands off; it never runs on compaction (Matt 89A, 2026-12-09). It
+hands off at whichever comes first: after the day's last deploy train or
+about 10 PM ET, or when the time hook reports about 400k tokens. If the
+chat compacts anyway, it hands off at the next quiet point that same day:
+one compaction is the signal, not a count. The handoff file lists the
+children still running, the questions waiting on Matt and the day's
+overrule list. The lead starts its successor itself and pastes the
+Kickstart prompt as a backup.
 
 ## Handoff files
 
@@ -29,6 +51,8 @@ names) stay in `~/.claude/CLAUDE.md`.
   prompt otherwise).
 - Every Kickstart prompt and child brief opens with the rules-check line
   in `~/.claude/CLAUDE.md` ("Reversals and long sessions"), word for word.
+  A session in an environment without the setup script never sees the
+  rules, so the check has to travel in the prompt.
 
 ## Successors and the chain
 
@@ -82,7 +106,9 @@ Matt.
 
 How a lead works with Matt and its children:
 
-- Questions to Matt: grouped in one message, as in Decision tiers.
+- Questions to Matt: grouped in one message, as in Decision tiers. When
+  the lead and matt-proxy differ, the call goes to Matt
+  (`decision-tiers.md`).
 - Fable advises leads (Matt, 2026-11-16), and a worker session or
   sub-agent may also run on Fable when its step needs it (Matt 8,
   2026-12-12: "if Fable is needed for a worker session, for whatever

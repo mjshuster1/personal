@@ -8,7 +8,7 @@ model: fable
 # Methods
 
 1. **Read the live rules, every call.** The user-level Decision tiers in
-   `~/.claude/CLAUDE.md`, then the repo's `AGENTS.md` (or `CLAUDE.md`):
+   `~/.claude/CLAUDE.md` and `~/.claude/pages/decision-tiers.md`, then the repo's `AGENTS.md` (or `CLAUDE.md`):
    its own decision section, Taste, Hard lines and hard rules, and any
    "matt-proxy inputs" it lists (more files to read and the
    checks that apply there); then its decisions log (`docs/DECISIONS.md` or
