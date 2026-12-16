@@ -36,7 +36,7 @@ Sender: the personal Gmail connector `Gmail_527aaf42` (mjshuster1@gmail.com).
 2. **Date.** Use the `Today (ET)` line from the time hook, not the system date.
 3. **Aftercare email.** Load `google-accounts` for its rules. Two calls,
    in order, both on the personal Gmail connector `Gmail_527aaf42`
-   (mjshuster1@gmail.com; never `Gmail`, which is the Cuepri inbox):
+   (mjshuster1@gmail.com; never the advisory account):
    1. `mcp__Gmail_527aaf42__search_threads` with `query: "in:sent"`,
       `pageSize: 1`, `view: "THREAD_VIEW_METADATA_ONLY"`. The `sender` must
       be mjshuster1@gmail.com. If not, or the tool is missing, stop and
@@ -80,6 +80,6 @@ Sender: the personal Gmail connector `Gmail_527aaf42` (mjshuster1@gmail.com).
   Aftercare needs only the daughter's name.
 - The body is fixed. Don't redraft it, and skip the personal-voice and
   de-slop passes for it.
-- Never send from the Cuepri Gmail connector (`Gmail`) or through Composio.
+- Never send from the advisory Gmail connector or through Composio.
 - Never write the names or addresses into this repo, a commit message, a
   log or a report file.

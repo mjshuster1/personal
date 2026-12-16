@@ -1,12 +1,15 @@
 ---
 name: google-accounts
-description: "Which Gmail, Calendar and Drive connector is which of Matt's accounts (Cuepri, personal, advisory), and the rules for using them. Load before any Gmail, Calendar or Drive call, or a task that needs venture or personal mail, events or files."
+description: "Which Gmail, Calendar and Drive connector is which of Matt's Google accounts (personal, advisory; none for Cuepri), and the rules for using them. Load before any Gmail, Calendar or Drive call, or a task that needs venture or personal mail, events or files."
 ---
 
 # Google accounts
 
-Matt has three Google accounts, each connected as its own claude.ai
-connector for Gmail, Calendar and Drive. The tool names don't say which
+Matt has two Google accounts connected, each as its own claude.ai
+connector for Gmail, Calendar and Drive. His Cuepri (day job) Google
+account can no longer be connected to Claude at all (Matt, 2026-12-16):
+there is no Cuepri mail, calendar or Drive connector, so don't look for
+one or stand another account in for it. The tool names don't say which
 account they reach, so use this map.
 
 ## Map
@@ -16,7 +19,6 @@ and recent files.
 
 | Account | Address | Gmail | Calendar | Drive |
 |---|---|---|---|---|
-| Cuepri (day job) | matt@cuepri.com | `Gmail` | `Google_Calendar` | `Google_Drive` |
 | Personal | mjshuster1@gmail.com | `Gmail_527aaf42` | `Google_Calendar_d18f7842` | `Google_Drive_bacfd4b6` |
 | Advisory (venture) | matt@shusteradvisory.com | `Gmail_dbc3ba55` | `Google_Calendar_ad556c3c` | `Google_Drive_9fa03802` |
 
@@ -25,7 +27,7 @@ Tool names are `mcp__<connector>__<tool>`, for example
 
 Google Docs, Sheets and Slides have one connector each (`Google_Docs`,
 `Google_Sheets`, `Google_Slides`). Which account they reach is not checked
-yet; assume Cuepri and confirm from the first result.
+yet; confirm it from the first result before relying on it.
 
 The code after the underscore is the start of the connector's own id
 (seen in the CRM routine's connector list, 2026-11-23), so it stays the
@@ -36,8 +38,7 @@ makes a new id (unverified). That's why rule 2 still confirms the account from t
 
 1. **Pick the account on purpose.** Use the connector for the account the
    task is about. Venture work uses Advisory; family and personal use
-   Personal. Cuepri mail is read for venture matches only per the day-job
-   rule in consultant-workspace.
+   Personal.
 2. **Confirm before relying on it.** The first result from a connector
    shows its account: the sender on a sent message, `creator`/`organizer`
    with `self: true` or the `summary` on a primary-calendar event, a file's
