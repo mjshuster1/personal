@@ -54,6 +54,7 @@ public creators and publications only, never anyone Matt works for.)
 | repo | what it is |
 |---|---|
 | `mjshuster1/openmessage` | fork of `MaxGhenis/openmessage` (base commit `a455f63`) that reads Matt's Pixel texts through Google Messages pairing. Adds a spam rules check that logs matches, plus block-and-report (manual command; automatic mode off by default), an MCP read-only mode, a history scan (`spam-scan`), a Cloudflare Worker connector for claude.ai in `cloud/worker/` (deployed 2026-11-02, connector "Texts"), and `scripts/mac-autorun/` (launchd agents that keep the server running and update it from the fork's `main` every 30 minutes). The app runs on the Mac mini only; rules and logs stay on the Mac, never in the repo. Handoff: `handoffs/handoff-sms-spam-2026-11-01.md`. Weekly cloud routine "OpenMessage upstream watch" (Thu 7:17 PM ET, cheapest model, read-only) flags upstream fixes to take; prompt kept in the fork's `cloud/UPSTREAM-WATCH.md` |
+| `mjshuster1/xtouch-resolve` (private) | lets the X-Touch One's jog wheel (fine) and knob (coarse) drag whatever DaVinci Resolve number field the mouse hovers over, only while Resolve is in front. One Swift file, no dependencies. Runs on the Mac mini only: clone at `~/Claude/xtouch-resolve`, program at `~/bin/xtouch-resolve`, launchd login agent `com.mjshuster.xtouch-resolve`, and it holds macOS Accessibility permission. Speeds live in the repo's `settings.json`. Built 2026-12-18 |
 
 ## This repo is the only place to edit
 
