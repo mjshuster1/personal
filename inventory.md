@@ -36,10 +36,10 @@ Edited in the personal repo, under skills/. Installed into every session by the 
   - Use when: A task needs your venture or personal mail, calendar or files.
   - Try: "Check my advisory Gmail for anything from the bank this week."
   - Rule: Picks the account on purpose and confirms it. Read-only.
-- sick-day | Say a daughter is home sick and it emails the aftercare address from your personal Gmail; the school report is a placeholder until the Bowen form link is found.
-  - Use when: One of your daughters is home sick.
-  - Try: "Quickly, Ava is home sick."
-  - Does: Emails the aftercare address from your personal Gmail and reminds you to report the absence to the school.
+- sick-day | Sends a short absence email from your personal Gmail and reminds you of any follow-up.
+  - Use when: You say someone is home sick.
+  - Try: "Quickly, <name> is home sick."
+  - Does: Emails the address set in your private settings and reminds you to report the absence.
 - antialgorithm | Steers creative work away from the first, most average pick: names, slogans, ideas, story, posters, page and app design. Third-party (mankidev/antialgorithm, MIT), copied from commit dd4c56a.
   - Use when: A creative choice is left open, or a result feels generic, safe or "typical AI".
   - Try: "Give me five names for the parent portal, and avoid the obvious ones."
