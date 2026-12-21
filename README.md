@@ -34,6 +34,7 @@ Session rules, hooks and agents, installed into `~/.claude/` by
 | `hooks/composio-guard.js` | lets Composio's search, tool lookup and connection links through without a prompt, whatever name the session gives Composio; for its run-a-tool action, lets the call through with no prompt only when every tool in it only reads (a slug with a read word like FETCH or SEARCH and no write word); anything else goes to the session's normal permission check (Matt, 2026-12-14). HubSpot bulk updates from cuepri-workspace now go through that check too |
 | `agents/karpathy-structural-review.md` | the structural reviewer `claude/CLAUDE.md` says to run before any structural change; carries its own copy of the pattern it checks against |
 | `agents/matt-proxy.md` | stands in for Matt on a call in any repo (2026-11-16): an everyday mode (a verdict or recommendation and its tier) and a conflict mode (argues for the old decision first; keep, amend or propose). Reads the user-level decision tiers in `claude/CLAUDE.md`, then the repo's live AGENTS.md and decisions log; holds no project facts; a repo lists its own inputs (consultant-workspace's AGENTS.md, Review panel). Replaces consultant-workspace's copy |
+| `agents/second-opinion.md` | a skeptical second look before a high-stakes step, which sessions call on their own; its description is the only list of when. Replaces the Claude Code advisor (2026-12-21). Runs on Opus 5.6 at high effort; to use Fable, change its `model` line to `fable` |
 
 | file | what it does |
 |---|---|

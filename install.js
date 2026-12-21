@@ -123,20 +123,19 @@ function composio() {
   log('old Composio allow rules removed');
 }
 
-// Fable as the advisor in every new session (Matt, 2026-11-17). /advisor only
-// lasts for one container, and a chat locks its advisor at its first turn,
-// so it has to be set before Claude starts. Children are told in their brief
-// not to call it.
-function advisor() {
+// The Claude Code advisor is retired (Matt, 2026-12-21; Anthropic turns it off
+// 2027-01-05). Older installs set advisorModel, so take it out where it is
+// left. agents/second-opinion.md replaces it.
+function advisorOff() {
   const file = path.join(home, 'settings.json');
-  let s = {};
-  if (fs.existsSync(file)) {
-    try { s = JSON.parse(fs.readFileSync(file, 'utf8')); }
-    catch (e) { log(`settings.json didn't parse, advisor not set: ${e.message}`); return; }
-  }
-  s.advisorModel = 'fable';
+  if (!fs.existsSync(file)) return;
+  let s;
+  try { s = JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch (e) { log(`settings.json didn't parse, advisor not removed: ${e.message}`); return; }
+  if (!('advisorModel' in s)) return;
+  delete s.advisorModel;
   fs.writeFileSync(file, JSON.stringify(s, null, 2) + '\n');
-  log('advisor: fable');
+  log('advisor setting removed');
 }
 
 // Synced claude.ai plugins Matt doesn't use in any repo, off in every
@@ -167,7 +166,7 @@ function agents() {
   log('agents copied');
 }
 
-for (const step of [rules, pages, hooks, composio, advisor, plugins, agents]) {
+for (const step of [rules, pages, hooks, composio, advisorOff, plugins, agents]) {
   try { fs.mkdirSync(home, { recursive: true }); step(); }
   catch (e) { log(`${step.name} failed: ${e.message}`); }
 }

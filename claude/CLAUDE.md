@@ -50,8 +50,8 @@ chat replies, not just files.
 
 **Leading, starting a lead, writing a handoff, a Kickstart prompt or a
 child brief? Read `~/.claude/pages/lead-playbook.md` first.** It holds
-handoff files, when a lead hands off, successors, children, Lanes,
-overnight check-ins and the advisor lines.
+handoff files, when a lead hands off, successors, children, Lanes
+and overnight check-ins.
 
 - After Matt overrides a design, restate the current design in one line
   before building on it. When he has reversed a design twice, say so and

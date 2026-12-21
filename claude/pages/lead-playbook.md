@@ -109,16 +109,9 @@ How a lead works with Matt and its children:
 - Questions to Matt: grouped in one message, as in Decision tiers. When
   the lead and matt-proxy differ, the call goes to Matt
   (`decision-tiers.md`).
-- Fable advises leads (Matt, 2026-11-16), and a worker session or
-  sub-agent may also run on Fable when its step needs it (Matt 8,
-  2026-12-12: "if Fable is needed for a worker session, for whatever
-  reason, we should allow that for sure"). `install.js` sets
-  `advisorModel` to Fable in every new session (Matt, 2026-11-17), since
-  `/advisor` lasts one container and a chat keeps the advisor it had at
-  its first turn. Every lead Kickstart prompt says, after the rules check:
-  "If you have no advisor tool, tell Matt in one line to type /advisor
-  fable, then /clear and paste this again." Every child brief says: "Don't
-  call the advisor tool."
+- A worker session or sub-agent may run on Fable when its step needs it
+  (Matt 8, 2026-12-12: "if Fable is needed for a worker session, for
+  whatever reason, we should allow that for sure").
 - Before saying a child waits on Matt, check it with `get_session` (and
   `list_events` if its summary looks stale); never infer it from silence.
 - Every brief tells the child to hold its turn with a foreground wait loop

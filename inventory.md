@@ -1,6 +1,6 @@
 # Skills and agents inventory
 
-Updated: 2026-11-30
+Updated: 2026-12-21
 Page: https://claude.ai/artifact/1L6onUFELu2jmU1F3ReLzT
 
 Source of truth for the page. Build it with `node inventory-page.js` and republish to the URL above.
@@ -159,10 +159,14 @@ Live in the personal repo, under agents/. Installed into ~/.claude/agents/ by in
   - Use when: Before any new repo, submodule, top-level folder, automation or routine, or removing or renaming one. Required by your rules.
   - Try: "Run the structural review on adding a handoffs/ folder."
   - Returns: A verdict on whether it is justified now, drifts, duplicates or bloats. Will recommend removal.
-- matt-proxy | Stands in for you on a call in any repo: would you accept this, which tier a call is in, and, when a proposal clashes with an earlier decision, the case for keeping it first. A proxy, never your decision. | sonnet
+- matt-proxy | Stands in for you on a call in any repo: would you accept this, which tier a call is in, and, when a proposal clashes with an earlier decision, the case for keeping it first. A proxy, never your decision. | fable
   - Use when: A call the repo's rules don't plainly cover, a draft or plan to check against your written constraints, or a conflict with an earlier decision.
   - Try: "Run matt-proxy in conflict mode on replacing the batch-deploy rule."
   - Returns: A verdict with quoted rules, the tier, a log line, and any question for you. Keep, amend or a proposal; never decides what is yours.
+- second-opinion | A skeptical second look before a high-stakes step. Sessions call it on their own. Replaces the Claude Code advisor. | claude-opus-5-6
+  - Use when: Before a risky change to rules or automation, or a third try after two failures.
+  - Try: "Get a second opinion on this plan."
+  - Returns: Go, fix first or stop, with blocking issues and what it couldn't check.
 
 ## Built-in agents
 Ship with Claude Code. Available in every session.
