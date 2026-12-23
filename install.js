@@ -109,10 +109,11 @@ function hooks() { register('UserPromptSubmit', 'et-time.js'); }
 // that need read"). hooks/composio-guard.js decides, under any server name a
 // session gives Composio, so no connector ID is written down: search, tool
 // lookup and connection links pass; the run-a-tool action passes only for
-// reads, and writes go to the normal permission check. Older installs put
+// reads, and writes go to the normal permission check. Composio's remote
+// computer is refused (Matt, 2026-12-23). Older installs put
 // allow rules for these tools in settings.json (the run-a-tool one let writes
 // through); they are taken out here so the hook is the one place that decides.
-const COMPOSIO = 'mcp__.*__COMPOSIO_(SEARCH_TOOLS|GET_TOOL_SCHEMAS|MANAGE_CONNECTIONS|MULTI_EXECUTE_TOOL)';
+const COMPOSIO = 'mcp__.*__COMPOSIO_(SEARCH_TOOLS|GET_TOOL_SCHEMAS|MANAGE_CONNECTIONS|MULTI_EXECUTE_TOOL|SEARCH_SKILLS|USE_SKILL|WAIT_FOR_CONNECTIONS|REMOTE_BASH_TOOL|REMOTE_WORKBENCH)';
 
 function composio() {
   const s = register('PreToolUse', 'composio-guard.js', COMPOSIO);

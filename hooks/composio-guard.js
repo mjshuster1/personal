@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // PreToolUse hook, registered by install.js for Composio's meta tools under
 // any server name (sessions call it "Composio" or by its connector ID). Search,
-// tool lookup and connection links always pass. The run-a-tool action
+// tool lookup, connection links and reading saved skills always pass. The run-a-tool action
 // (COMPOSIO_MULTI_EXECUTE_TOOL) passes without a prompt only when every
 // Composio tool in it only reads (Matt,
 // 2026-12-14: "be careful with tools that need write permissions, but I'm not
@@ -9,6 +9,13 @@
 // from this hook, so the session's normal permission check handles it: a
 // prompt in the default mode, the auto-mode check in auto mode, and nothing
 // in a routine that runs with permissions bypassed, so it never stalls one.
+//
+// Composio's remote computer (COMPOSIO_REMOTE_BASH_TOOL, COMPOSIO_REMOTE_WORKBENCH)
+// is refused outright, in every mode, with no prompt (Matt, 2026-12-23: "I can't
+// sit here and babysit Composio permission requests"). It is not allowed instead
+// because its code can call run_composio_tool, which would skip the read-only
+// check below. Agents reached for it to open long results; the refusal tells
+// them how to get those inline.
 //
 // A tool only reads when its slug (like GMAIL_FETCH_EMAILS) has a read word
 // and no write word. Unknown words count as writes. Always exits 0.
@@ -23,6 +30,12 @@ const WRITE = new Set(['SEND', 'CREATE', 'UPDATE', 'DELETE', 'POST', 'PATCH', 'P
   'START', 'STOP', 'PUBLISH', 'SUBMIT', 'APPROVE', 'COPY', 'RENAME', 'LABEL', 'UNLABEL',
   'DRAFT', 'BATCH', 'BULK', 'UPSERT', 'IMPORT', 'REACT', 'PIN', 'UNPIN', 'ENABLE',
   'DISABLE', 'CHARGE', 'REFUND', 'PAY', 'TRANSFER', 'ACCEPT', 'DECLINE', 'RESPOND']);
+
+const NO_REMOTE = 'Composio\'s remote computer is off in Matt\'s setup (composio-guard.js), so do not retry it. '
+  + 'To get a long result inline, run COMPOSIO_MULTI_EXECUTE_TOOL again with ONE tool per call and '
+  + 'sync_response_to_workbench false. For GETANYAPI_WEB_SCRAPE, add jq ".data.markdown[0:12000]" to that tool\'s '
+  + 'arguments, then [12000:24000] and so on. For other tools, ask for fewer fields or rows. If that cannot work, '
+  + 'skip the source and say so. If Matt asked for the remote computer by name, tell him this hook blocks it.';
 
 function readsOnly(slug) {
   const words = String(slug || '').toUpperCase().split(/[^A-Z]+/).filter(Boolean);
@@ -40,7 +53,11 @@ process.stdin.on('end', () => {
       hookEventName: 'PreToolUse', permissionDecision: 'allow', permissionDecisionReason: why,
     } }));
     const tools = args.tools;
-    if (/__COMPOSIO_(SEARCH_TOOLS|GET_TOOL_SCHEMAS|MANAGE_CONNECTIONS)$/.test(name)) allow('Composio lookup');
+    if (/__COMPOSIO_REMOTE_(BASH_TOOL|WORKBENCH)$/.test(name)) {
+      process.stdout.write(JSON.stringify({ hookSpecificOutput: {
+        hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: NO_REMOTE,
+      } }));
+    } else if (/__COMPOSIO_(SEARCH_TOOLS|GET_TOOL_SCHEMAS|MANAGE_CONNECTIONS|SEARCH_SKILLS|USE_SKILL|WAIT_FOR_CONNECTIONS)$/.test(name)) allow('Composio lookup');
     else if (/__COMPOSIO_MULTI_EXECUTE_TOOL$/.test(name) && Array.isArray(tools) && tools.length
       && tools.every(t => readsOnly(t && t.tool_slug))) {
       allow(`Composio read-only: ${tools.map(t => t.tool_slug).join(', ')}`);

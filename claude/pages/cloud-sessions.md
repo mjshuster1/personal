@@ -22,9 +22,13 @@ affected. Tested 2026-09-27:
 - When a page still won't load (blocked, the site's own 403, or only a
   summary), read it through Composio: search its tools for "scrape a web
   page" and run the web scrape tool (`GETANYAPI_WEB_SCRAPE` on 2026-12-12,
-  about $0.001 a page; set `max_cost_usd` to 0.01). It works wherever the
-  Composio connector is attached, not from scripts. Jina (`r.jina.ai`) was
-  dropped 2026-12-12 (Matt) after its prepaid balance ran out.
+  about $0.001 a page; set `max_cost_usd` to 0.01). One page per call,
+  with `jq` `.data.markdown[0:12000]`, then the next slice: several pages at
+  once come back cut short, and Composio's remote computer, where the rest
+  lands, is refused by `hooks/composio-guard.js` (Matt, 2026-12-23). It
+  works wherever the Composio connector is attached, not from scripts. Jina
+  (`r.jina.ai`) was dropped 2026-12-12 (Matt) after its prepaid balance ran
+  out.
 - Connectors go through Anthropic's MCP proxy and are not subject to the
   egress policy.
 
