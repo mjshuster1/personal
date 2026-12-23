@@ -79,10 +79,10 @@ and overnight check-ins.
 - Don't use /compact as a cost cut. Pick the model before the job and keep
   it: switching mid-chat re-reads the whole chat at full price.
 - Session names, the same in every repo, exactly these forms:
-  - Lead: `Lead - <Main Topic>: N (C of T)`, the topic in plain title-case
+  - Lead: `[Lead] <Main Topic>: N (C of T)`, the topic in plain title-case
     words as the plan file's first line states it (`Main topic: Tutoring
     Apps`). How N and `C of T` are counted: playbook, "Session names".
-  - Child: `Child N.M: <step>`, M counting the children of Lead N; its
+  - Child: `[Child] N.M: <step>`, M counting the children of Lead N; its
     status block row uses `N.M <step>`.
 
 ## Decision tiers
