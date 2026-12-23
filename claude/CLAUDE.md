@@ -125,24 +125,10 @@ and ratchet checks, how to check a question).
 - When you launch agents in the background, post one timestamped line:
   how many, and what each is doing. As each finishes, post one: which one,
   how many are back out of the total, what is still running.
-- Every reply sent while any background agent or child session is still
-  running, for any reason, ends with a status block in exactly this shape,
-  in a code block. Never end a turn with anything running and no status
-  block.
-
-  ```
-  Status (11:15 AM ET):
-  2.3 Deck pay     [#----]  reading           0 min
-  2.2 Growth view  [###--]  testing          12 min
-  2.1 Merge stage  [####-]  waiting on you   89 min  (approve the copy.js change in its own session)
-  ```
-
-  One row each: a short name (`N.M <step>` for a child), a five-slot bar,
-  `#` filled and `-` empty (Matt 46A, 2026-12-04), filled by stage (1
-  reading, 2 building, 3 testing, 4 pushing or waiting, 5 done), the stage
-  word, minutes running (never a guess at minutes left), and, when it
-  waits on Matt, what he needs to do in parentheses. Current ET time in
-  the header; drop a finished row after the reply that reports it done.
+- While anything is running, end with a short status box: the time, one row
+  per coming release, a row for longer work, and "Needs you" last. No
+  session numbers. If nothing changed for Matt, one plain line and no box
+  (Matt Q230 A, 2026-12-23; replaces the row-per-session block).
 - No scheduled check-ins while agents run unless Matt asks; the lead's
   overnight check-ins are that ask, standing (Matt, 2026-11-27).
 
