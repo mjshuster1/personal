@@ -11,7 +11,10 @@ name forms) stay in `~/.claude/CLAUDE.md`.
 
 ## Session names
 
-A lead is `Lead N (C of T): <Main Topic>`. N counts leads per plan file,
+A lead is `Lead - <Main Topic>: N (C of T)`, like `Lead - Tutoring Apps:
+179 (7 of 7)`: the topic comes early so it shows in a cut-off session
+list (Matt, 2026-12-22). Leads already running keep their old names; their
+successors use this form. N counts leads per plan file,
 and the plan file's section for that lead is headed `## Lead N`. `C of T`
 is the lead's place in its chain: C is its `lineage` depth plus 1, T is
 `limit` minus 1 (the last lead that can't start its own successor;
