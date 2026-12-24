@@ -10,13 +10,11 @@
 // into this script; a session of 400k+ tokens should print a third line.
 // A Stop-hook "Finished" line was tried 2026-10-04 and dropped: the Claude app
 // didn't display it.
-// Once per session it also compares the rules this container loaded
-// (rules.sha, written by install.js) with claude/CLAUDE.md on main, and if they
-// differ tells Claude to read the current rules from main (see rulesNote).
-// It does the same for the pages under claude/pages (see pagesNote).
-// Reading, not running the installer: a session's permission check refused
-// the installer on Nov 13. Cloud containers are reused,
-// so the setup script's copy can be days old.
+// It also brings this container's copy of the rules and pages up to date with
+// claude/ on main (see freshNote). Cloud containers are reused, so the setup
+// script's copy can be days old: Lead 187 used a two-day-old naming rule and
+// passed it on (2026-12-23). The hook writes the files itself because a
+// session's permission check refused the installer on Nov 13.
 // Once per session it also warns when the always-read instructions pass
 // SIZE_WARN words (see sizeNote).
 // Single file on purpose: install.js copies only this file into cloud sessions.
@@ -103,41 +101,75 @@ function contextNote(input, nowMs) {
   return line;
 }
 
-// Once per session: '' if the loaded rules match main, the check can't run, or
-// it already ran. rules.sha is absent on in-place installs, which read live.
-const RULES_URL = 'https://api.github.com/repos/mjshuster1/personal/contents/claude/CLAUDE.md?ref=main';
-function rulesNote(input) {
-  let have = '';
-  try { have = fs.readFileSync(path.join(__dirname, 'rules.sha'), 'utf8').trim(); } catch (e) { return ''; }
-  const sp = statePath((input && input.session_id) || 'nosession').replace('ctxwatch', 'rulescheck');
-  if (fs.existsSync(sp)) return '';
-  try { fs.writeFileSync(sp, '1'); } catch (e) {}
-  const r = require('child_process').spawnSync('curl',
-    ['-s', '-m', '4', '-H', 'Accept: application/vnd.github+json', RULES_URL], { encoding: 'utf8', timeout: 5000 });
-  let want = ''; try { want = JSON.parse(r.stdout).sha || ''; } catch (e) {}
-  if (!want || want === have) return '';
-  return `Your session rules are out of date: claude/CLAUDE.md on main changed after this container loaded it. Before other work, read the current rules with: curl -s -H 'Accept: application/vnd.github.raw' '${RULES_URL}' Follow them over the rules loaded at session start, and tell Matt in one line that you read the updated rules.`;
+// Brings this container's copy of the rules (~/.claude/CLAUDE.md and
+// ~/.claude/pages) up to date with claude/ on main, and gives Claude the lines
+// that are new, since the old copy is already loaded. Runs until it succeeds
+// once in a session: a failed lookup is tried again on the next message, and
+// after TRIES failures Claude is told. rules.sha and pages.json (git blob
+// hashes) are written by install.js, and absent on in-place installs, which
+// read live. Only text whose hash matches main is ever written.
+const API = 'https://api.github.com/repos/mjshuster1/personal/';
+const TRIES = 3;
+const NEW_MAX = 5000;       // characters of new lines to quote; past this, Claude reads the file
+function get(url, type, ms) {
+  const s = String(Math.max(0.5, ms / 1000));
+  const r = require('child_process').spawnSync('curl', ['-s', '-f', '-m', s, '-H', `Accept: application/vnd.github.${type}`, url]);
+  return r.status === 0 ? r.stdout : null;
 }
-
-// Once per session, beside rulesNote: '' if every page in ~/.claude/pages
-// matches claude/pages on main, the check can't run, or it already ran.
-// pages.json (name -> git blob hash) is written by install.js, absent on
-// in-place installs, whose pages are a link to the clone.
-const PAGES_URL = 'https://api.github.com/repos/mjshuster1/personal/contents/claude/pages?ref=main';
-function pagesNote(input) {
-  let have = null;
-  try { have = JSON.parse(fs.readFileSync(path.join(__dirname, 'pages.json'), 'utf8')); } catch (e) { return ''; }
-  const sp = statePath((input && input.session_id) || 'nosession').replace('ctxwatch', 'pagescheck');
-  if (fs.existsSync(sp)) return '';
-  try { fs.writeFileSync(sp, '1'); } catch (e) {}
-  const r = require('child_process').spawnSync('curl',
-    ['-s', '-m', '4', '-H', 'Accept: application/vnd.github+json', PAGES_URL], { encoding: 'utf8', timeout: 5000 });
-  let list = null; try { list = JSON.parse(r.stdout); } catch (e) {}
-  if (!Array.isArray(list)) return '';
-  const changed = list.filter(f => f.name.endsWith('.md') && have[f.name] !== f.sha).map(f => f.name);
-  if (!changed.length) return '';
-  const raw = (n) => `https://api.github.com/repos/mjshuster1/personal/contents/claude/pages/${n}?ref=main`;
-  return `Your rules pages are out of date: ${changed.join(', ')} in claude/pages on main changed after this container copied them to ~/.claude/pages. When the rules send you to one of those pages, read it from main instead: curl -s -H 'Accept: application/vnd.github.raw' '${raw(changed[0])}' (same URL with the page's name for the others).`;
+const blobSha = buf => require('crypto').createHash('sha1')
+  .update(Buffer.concat([Buffer.from(`blob ${buf.length}\0`), buf])).digest('hex');
+// Write beside the file, then swap, so a killed hook never leaves half a file.
+function put(file, text) { const t = `${file}.${process.pid}.new`; fs.writeFileSync(t, text); fs.renameSync(t, file); }
+function freshNote(input) {
+  const end = Date.now() + 7000; // register() in install.js gives the hook 10 seconds
+  const home = path.join(os.homedir(), '.claude');
+  const shaFile = path.join(__dirname, 'rules.sha'), pagesFile = path.join(__dirname, 'pages.json');
+  let have; try { have = { 'CLAUDE.md': fs.readFileSync(shaFile, 'utf8').trim() }; } catch (e) { return ''; }
+  let pages = {}; try { pages = JSON.parse(fs.readFileSync(pagesFile, 'utf8')); } catch (e) {}
+  for (const f in pages) have['pages/' + f] = pages[f];
+  const sp = statePath((input && input.session_id) || 'nosession').replace('ctxwatch', 'fresh');
+  let tries = 0; try { tries = Number(fs.readFileSync(sp, 'utf8')) || 0; } catch (e) {}
+  if (tries >= TRIES) return '';
+  fs.writeFileSync(sp, String(tries + 1));
+  const failed = why => `Could not confirm that your session rules are current (${why}); they may be days old. `
+    + (tries + 1 < TRIES ? 'This is tried again on the next message.' : `That was the last of ${TRIES} tries: tell Matt in one line.`);
+  let tree = null;
+  try { tree = JSON.parse(get(API + 'git/trees/main:claude?recursive=1', 'json', 4000)).tree; } catch (e) {}
+  if (!Array.isArray(tree)) return failed('GitHub lookup failed');
+  const stale = tree.filter(f => f.type === 'blob' && /^(CLAUDE|pages\/[\w-]+)\.md$/.test(f.path) && have[f.path] !== f.sha);
+  let note = '', missed = 0;
+  const updated = [];
+  for (const f of stale) {
+    try {
+      const left = end - Date.now();
+      const buf = left > 500 ? get(API + 'git/blobs/' + f.sha, 'raw', Math.min(left, 3000)) : null;
+      if (!buf || blobSha(buf) !== f.sha) { missed++; continue; }
+      const text = buf.toString('utf8');
+      if (f.path !== 'CLAUDE.md') {
+        const name = path.basename(f.path);
+        fs.mkdirSync(path.join(home, 'pages'), { recursive: true });
+        put(path.join(home, 'pages', name), text);
+        updated.push(name);
+        pages[name] = f.sha;
+        put(pagesFile, JSON.stringify(pages) + '\n');
+        continue;
+      }
+      const file = path.join(home, 'CLAUDE.md'), cur = fs.readFileSync(file, 'utf8');
+      const start = cur.indexOf('<!-- personal:start'), b = cur.indexOf('<!-- personal:end -->');
+      if (start < 0 || b < start) { missed++; continue; }
+      const a = cur.indexOf('\n', start) + 1;
+      const old = new Set(cur.slice(a, b).split('\n').map(l => l.trim()));
+      const fresh = text.split('\n').filter(l => l.trim() && !old.has(l.trim())).join('\n');
+      put(file, cur.slice(0, a) + text.trim() + '\n' + cur.slice(b));
+      note = 'Your session rules were out of date, and ~/.claude/CLAUDE.md has just been updated from main. Before other work, read that file and follow it over the rules loaded at session start. Tell Matt in one line that you read the updated rules.'
+        + (fresh && fresh.length <= NEW_MAX ? ` New or changed lines:\n${fresh}` : '');
+      put(shaFile, f.sha + '\n');
+    } catch (e) { missed++; }
+  }
+  if (updated.length) note += (note ? '\n' : '') + `These rules pages were just updated from main: ${updated.join(', ')} in ~/.claude/pages. If you already read one in this session, read it again before relying on it.`;
+  if (missed) note += (note ? '\n' : '') + failed('update failed');
+  else try { fs.writeFileSync(sp, String(TRIES)); } catch (e) {}
+  return note;
 }
 
 // Once per session: '' unless the instructions loaded on every message are over
@@ -182,7 +214,7 @@ try {
   });
   let input = null, extra = '';
   try { if (!process.stdin.isTTY) input = JSON.parse(fs.readFileSync(0, 'utf8')); } catch (e) {}
-  for (const note of [() => contextNote(input, now.getTime()), () => rulesNote(input), () => pagesNote(input), () => sizeNote(input)]) {
+  for (const note of [() => contextNote(input, now.getTime()), () => freshNote(input), () => sizeNote(input)]) {
     try { const n = note(); if (n) extra = extra ? extra + '\n' + n : n; } catch (e) {}
   }
   process.stdout.write(JSON.stringify({

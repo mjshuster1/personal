@@ -46,12 +46,13 @@ Kickstart prompt as a backup.
   Kickstart prompt.
 - A handoff file points to these rules instead of restating them, so
   nothing drops between leads; it adds only what is specific to the plan.
-- The Kickstart prompt names the title the new session should get (with
-  its `(C of T)` chain count: a successor this lead starts is C+1; one Matt
-  starts as a new chain is `1 of T`), and the
-  new session's first action is to set it on itself with
-  `set_session_title` (a session Matt starts gets an auto title from the
-  prompt otherwise).
+- The Kickstart prompt gives the new session its numbers, never a
+  spelled-out title: "You are Lead 190, 4 of 7, main topic Tutoring Apps"
+  (a successor this lead starts is C+1; one Matt starts as a new chain is
+  `1 of T`), then "Name yourself in the form `~/.claude/CLAUDE.md` gives
+  now." The new session does that with `set_session_title` right after
+  the rules check, even if it already has a title: the session that
+  wrote the prompt may have had old rules (Lead 187, 2026-12-23).
 - Every Kickstart prompt and child brief opens with the rules-check line
   in `~/.claude/CLAUDE.md` ("Reversals and long sessions"), word for word.
   A session in an environment without the setup script never sees the
@@ -81,7 +82,9 @@ the plan in `handoffs/lead-<topic>.md` (or in the repo's documented
 handoff folder, if it has one) and does none of the work. For each step it
 posts the brief (goal, steps, what done means), then starts a child with
 that brief, on the model and effort the step needs (Token cost), passing
-the child's title to `create_session` as `title`. A child is for a step
+the child's title to `create_session` as `title`. The brief gives
+the child its number and step, and has it set its own title with
+`set_session_title`, in the form the rules give now. A child is for a step
 that changes code, runs the full tests, deploys or needs Matt's yes; a
 step that only reads and reports (a review, search or check) goes to a
 sub-agent from the lead instead, with no brief, child or report (Matt,

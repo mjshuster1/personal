@@ -60,7 +60,7 @@ function pages() {
   }
   fs.mkdirSync(dst, { recursive: true });
   // Git blob hash of each copied page, so et-time.js can tell when one on
-  // main has changed (pagesNote), as rules.sha does for the rules.
+  // main has changed (freshNote), as rules.sha does for the rules.
   const shas = {};
   for (const f of fs.readdirSync(src).filter(f => f.endsWith('.md'))) {
     fs.copyFileSync(path.join(src, f), path.join(dst, f));
