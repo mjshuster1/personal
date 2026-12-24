@@ -27,7 +27,7 @@ topic out because children are filed under their lead.
 
 A lead hands off; it never runs on compaction (Matt 89A, 2026-12-09). It
 hands off at whichever comes first: after the day's last deploy train or
-about 10 PM ET, or when the time hook reports about 400k tokens. If the
+about 10 PM ET, or when the time hook reports about 500k tokens. If the
 chat compacts anyway, it hands off at the next quiet point that same day:
 one compaction is the signal, not a count. The handoff file lists the
 children still running, the questions waiting on Matt and the day's
