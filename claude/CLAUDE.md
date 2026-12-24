@@ -192,6 +192,19 @@ Matt optimizes for low token use. For any multi-step task:
 3. If a cheap agent comes back blocked (missing auth, no tool access),
    don't retry on a pricier model; report the blocker. Check tool and auth
    access before spawning where you can.
+4. Keep bulk reading out of the main chat; every later step re-reads it.
+   - Narrow first: search a file and read the matching part; search email
+     by sender, subject or dates, about 20 results at a time, until the
+     question is answered ("latest" or "every" needs the full set).
+   - If one question needs over about 25,000 tokens in total (100,000
+     characters of prose, 80 minutes of transcript, 60 email results), give
+     it to one agent, on a model that fits the judgment needed. Ask for
+     findings, exact quotes with locations, and what it skipped. Under
+     that, size alone is no reason to use an agent. An agent given the
+     reading does it itself.
+   - Always read directly: the document being edited or reviewed, the plan
+     or decision being followed, and what a skill or page says to read.
+     Check an agent's key quotes at their locations.
 
 ## Dead ends
 
