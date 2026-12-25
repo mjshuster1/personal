@@ -124,6 +124,11 @@ function composio() {
   log('old Composio allow rules removed');
 }
 
+// Cloudflare's run-code tool is set to always allow in the connector (Matt,
+// 2026-12-25). hooks/cloudflare-guard.js still asks before it changes anything
+// live, and lets look-ups and temporary things (named -temp) through.
+function cloudflare() { register('PreToolUse', 'cloudflare-guard.js', 'mcp__.*__execute$'); }
+
 // The Claude Code advisor is retired (Matt, 2026-12-21; Anthropic turns it off
 // 2027-01-05). Older installs set advisorModel, so take it out where it is
 // left. agents/second-opinion.md replaces it.
@@ -167,7 +172,7 @@ function agents() {
   log('agents copied');
 }
 
-for (const step of [rules, pages, hooks, composio, advisorOff, plugins, agents]) {
+for (const step of [rules, pages, hooks, composio, cloudflare, advisorOff, plugins, agents]) {
   try { fs.mkdirSync(home, { recursive: true }); step(); }
   catch (e) { log(`${step.name} failed: ${e.message}`); }
 }

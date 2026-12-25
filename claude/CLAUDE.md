@@ -161,8 +161,9 @@ messages.
 
 - **Practices page:** before changing `research/PRACTICES.md` in any repo,
   read `~/.claude/pages/practices.md`.
-- **Web access:** before a cloud session reads the web, spawns an agent
-  that needs it, or creates a cloud environment, read
+- **Web access and Cloudflare:** before a cloud session reads the web, spawns
+  an agent that needs it, creates a cloud environment, or changes anything
+  through the Cloudflare connector, read
   `~/.claude/pages/cloud-sessions.md`. A 403 or `000` from the proxy is a
   policy denial: report the blocked host to Matt; don't retry, route
   around it, or switch to a pricier model.

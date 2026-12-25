@@ -48,3 +48,16 @@ repo, and a `request_credential` for `api.github.com` with read access to
 `mjshuster1/personal`. The tutoring-apps environment, created Nov 13
 without either, ran on no rules.
 
+## Changing things in Cloudflare
+
+The Cloudflare connector's run-code tool runs without a prompt (Matt,
+2026-12-25). `hooks/cloudflare-guard.js` reads the code first: look-ups and
+changes to anything with `-temp` in its name go through, any other change asks
+Matt, and code it can't read is refused with how to write it. If
+`~/.claude/hooks/personal/cloudflare-guard.js` is missing, this session has no
+guard: ask Matt before any change to something live. It is also off where
+permissions are bypassed. It guards against slips and is not permission: a live
+change still needs what the repo's rules say. So that tests don't interrupt him, put `-temp` in the name of every
+temporary Worker, bucket and Container, and use a temporary R2 bucket, not KV.
+Delete them all at the end. Deleting a Container, a KV namespace or a D1
+database goes by ID, so it asks him: do those in one call.
