@@ -82,8 +82,9 @@ and overnight check-ins.
   - Lead: `[Lead] <Main Topic>: N (C of T)`, the topic in plain title-case
     words as the plan file's first line states it (`Main topic: Tutoring
     Apps`). How N and `C of T` are counted: playbook, "Session names".
-  - Child: `[Child] N.M: <step>`, M counting the children of Lead N; its
-    status block row uses `N.M <step>`.
+  - Child: `[Child] <Main Topic>: N.M (<Sub-topic>)`, the topic same as its
+    lead's, M counting the children of Lead N, the sub-topic a short name
+    for its step; its status block row uses `N.M <Sub-topic>`.
 
 ## Decision tiers
 

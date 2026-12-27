@@ -12,16 +12,17 @@ name forms) stay in `~/.claude/CLAUDE.md`.
 ## Session names
 
 A lead is `[Lead] <Main Topic>: N (C of T)`, like `[Lead] Tutoring Apps:
-179 (7 of 7)`; a child is `[Child] N.M: <step>`, like `[Child] 179.3: Flash
-cards fit the phone`. What tells sessions apart comes early, so it shows in
-a cut-off session list (Matt, 2026-12-22). N counts leads per plan file,
+179 (7 of 7)`; a child is `[Child] <Main Topic>: N.M (<Sub-topic>)`, like
+`[Child] Tutoring Apps: 179.3 (Flash cards fit the phone)`. What tells
+sessions apart comes early, so it shows in a cut-off session list (Matt, 2026-12-22). N counts leads per plan file,
 and the plan file's section for that lead is headed `## Lead N`. `C of T`
 is the lead's place in its chain: C is its `lineage` depth plus 1, T is
 `limit` minus 1 (the last lead that can't start its own successor;
 Successors and the chain), both from `get_session` with no id; 7 of 7
 means this lead asks Matt to start the next one (Matt 15A, 2026-12-03).
-Not "(lead 2)", "Lead 2 -" or "Buyer sim step 11:". Child titles leave the
-topic out because children are filed under their lead.
+Not "(lead 2)", "Lead 2 -" or "Buyer sim step 11:". Child titles carry the
+lead's topic too (Matt, 2026-12-27, replacing "child titles leave the topic
+out").
 
 ## When a lead hands off
 
@@ -83,8 +84,8 @@ handoff folder, if it has one) and does none of the work. For each step it
 posts the brief (goal, steps, what done means), then starts a child with
 that brief, on the model and effort the step needs (Token cost), passing
 the child's title to `create_session` as `title`. The brief gives
-the child its number and step, and has it set its own title with
-`set_session_title`, in the form the rules give now. A child is for a step
+the child its main topic, number and sub-topic, and has it set its
+own title with `set_session_title`, in the form the rules give now. A child is for a step
 that changes code, runs the full tests, deploys or needs Matt's yes; a
 step that only reads and reports (a review, search or check) goes to a
 sub-agent from the lead instead, with no brief, child or report (Matt,
