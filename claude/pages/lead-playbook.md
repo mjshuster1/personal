@@ -11,10 +11,13 @@ name forms) stay in `~/.claude/CLAUDE.md`.
 
 ## Session names
 
-A lead is `[Lead] <Main Topic>: N (C of T)`, like `[Lead] Tutoring Apps:
+A lead is `[Lead] <Main Topic>: N (C of T)`, like `[Lead] Kid's Apps:
 179 (7 of 7)`; a child is `[Child] <Main Topic>: N.M (<Sub-topic>)`, like
-`[Child] Tutoring Apps: 179.3 (Flash cards fit the phone)`. What tells
-sessions apart comes early, so it shows in a cut-off session list (Matt, 2026-12-22). N counts leads per plan file,
+`[Child] Kid's Apps: 179.3 (Flash cards fit the phone)`. The topic is at
+most 13 characters with spaces; the set names are in `~/.claude/CLAUDE.md`.
+A lead whose plan file still has a longer or older topic fixes that first
+line, keeping its N count. What tells sessions apart comes early, so it
+shows in a cut-off session list (Matt, 2026-12-22). N counts leads per plan file,
 and the plan file's section for that lead is headed `## Lead N`. `C of T`
 is the lead's place in its chain: C is its `lineage` depth plus 1, T is
 `limit` minus 1 (the last lead that can't start its own successor;
@@ -48,7 +51,7 @@ Kickstart prompt as a backup.
 - A handoff file points to these rules instead of restating them, so
   nothing drops between leads; it adds only what is specific to the plan.
 - The Kickstart prompt gives the new session its numbers, never a
-  spelled-out title: "You are Lead 190, 4 of 7, main topic Tutoring Apps"
+  spelled-out title: "You are Lead 190, 4 of 7, main topic Kid's Apps"
   (a successor this lead starts is C+1; one Matt starts as a new chain is
   `1 of T`), then "Name yourself in the form `~/.claude/CLAUDE.md` gives
   now." The new session does that with `set_session_title` right after
