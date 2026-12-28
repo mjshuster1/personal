@@ -84,8 +84,9 @@ and overnight check-ins.
     Apps`). How N and `C of T` are counted: playbook, "Session names".
   - The topic is at most 13 characters, spaces included (Matt, 2026-12-28).
     Set names: `Kid's Apps` (was Tutoring Apps), `Interviewer` (was
-    Interview Coach), `Advisory Site`. These win over an older name in a
-    plan file or prompt; shorten any other topic that is too long.
+    Interview Coach), `Advisory Site` (was Shuster Advisory Website),
+    `Brain Screen` (was Gemini Brain Screening). These win over an older
+    name in a plan file or prompt; shorten any other topic that is too long.
   - Child: `[Child] <Main Topic>: N.M (<Sub-topic>)`, the topic same as its
     lead's, M counting the children of Lead N, the sub-topic a short name
     for its step; its status block row uses `N.M <Sub-topic>`.
