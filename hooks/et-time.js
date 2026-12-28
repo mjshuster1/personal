@@ -110,10 +110,12 @@ function contextNote(input, nowMs) {
 // read live. Only text whose hash matches main is ever written.
 const API = 'https://api.github.com/repos/mjshuster1/personal/';
 const TRIES = 3;
+let getError = 'unexpected reply';          // why the last lookup failed, such as "HTTP 403"
 const NEW_MAX = 5000;       // characters of new lines to quote; past this, Claude reads the file
 function get(url, type, ms) {
   const s = String(Math.max(0.5, ms / 1000));
-  const r = require('child_process').spawnSync('curl', ['-s', '-f', '-m', s, '-H', `Accept: application/vnd.github.${type}`, url]);
+  const r = require('child_process').spawnSync('curl', ['-sS', '-f', '-m', s, '-H', `Accept: application/vnd.github.${type}`, url]);
+  if (r.status !== 0) { const m = /error: (\d{3})/.exec(String(r.stderr)); getError = m ? 'HTTP ' + m[1] : 'curl exit ' + r.status; }
   return r.status === 0 ? r.stdout : null;
 }
 const blobSha = buf => require('crypto').createHash('sha1')
@@ -132,10 +134,13 @@ function freshNote(input) {
   if (tries >= TRIES) return '';
   fs.writeFileSync(sp, String(tries + 1));
   const failed = why => `Could not confirm that your session rules are current (${why}); they may be days old. `
-    + (tries + 1 < TRIES ? 'This is tried again on the next message.' : `That was the last of ${TRIES} tries: tell Matt in one line.`);
+    + (tries + 1 < TRIES ? 'This is tried again on the next message; don\'t mention it to Matt yet, unless this is an unattended job: then note it in the final result.' : `That was the last of ${TRIES} tries: tell Matt in one line.`);
   let tree = null;
   try { tree = JSON.parse(get(API + 'git/trees/main:claude?recursive=1', 'json', 4000)).tree; } catch (e) {}
-  if (!Array.isArray(tree)) return failed('GitHub lookup failed');
+  // In a cuepri-workspace session the lookup failed three times, and worked once this repo was attached
+  // (2026-12-28). Likely the session's repo access; the HTTP code before attaching wasn't recorded.
+  if (!Array.isArray(tree)) return failed(`GitHub lookup failed, ${getError}`) + (tries ? '' :
+    ` In a cloud session someone is using, fix it now: attach mjshuster1/personal with the add_repo tool (access "read"), don't clone it, then run: echo '{"session_id":"${(input && input.session_id) || 'nosession'}"}' | node "${__filename}" and follow what it prints (only the time and date means the rules are current). If a step is refused or missing, don't retry it or work around it; carry on.`);
   const stale = tree.filter(f => f.type === 'blob' && /^(CLAUDE|pages\/[\w-]+)\.md$/.test(f.path) && have[f.path] !== f.sha);
   let note = '', missed = 0;
   const updated = [];

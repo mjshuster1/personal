@@ -79,7 +79,9 @@ environment API credential: Bearer, allowed website `api.github.com` only,
 holding a fine-grained token with read-only Contents access to this repo.
 Sessions never see the token. The environment then reuses that saved setup
 for days, so skills, agents and hooks can lag main until it is rebuilt;
-`hooks/et-time.js` keeps the rules and pages current. The script writes what it loaded to
+`hooks/et-time.js` keeps the rules and pages current. In a session where this repo isn't attached the
+hook's lookup can fail (seen 2026-12-28); it then tells Claude to attach this repo and run the check
+again. The script writes what it loaded to
 `~/.claude/skills/.personal-skills` and never fails the setup. Verified
 2026-10-01: a fresh session in the Default environment loaded all three
 skills from commit `ed6f49e`.
