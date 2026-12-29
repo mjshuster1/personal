@@ -108,15 +108,19 @@ function contextNote(input, nowMs) {
 // after TRIES failures Claude is told. rules.sha and pages.json (git blob
 // hashes) are written by install.js, and absent on in-place installs, which
 // read live. Only text whose hash matches main is ever written.
-const API = 'https://api.github.com/repos/mjshuster1/personal/';
+// It reads this public repo with git, not GitHub's API: in a cloud session the API
+// answers only for attached repos (HTTP 403 in every cuepri-workspace session,
+// 2026-12-28), while git reads of a public repo need no attaching.
+const REPO = 'https://github.com/mjshuster1/personal';
 const TRIES = 3;
-let getError = 'unexpected reply';          // why the last lookup failed, such as "HTTP 403"
+let gitError = 'unexpected reply';          // why the last git call failed
 const NEW_MAX = 5000;       // characters of new lines to quote; past this, Claude reads the file
-function get(url, type, ms) {
-  const s = String(Math.max(0.5, ms / 1000));
-  const r = require('child_process').spawnSync('curl', ['-sS', '-f', '-m', s, '-H', `Accept: application/vnd.github.${type}`, url]);
-  if (r.status !== 0) { const m = /error: (\d{3})/.exec(String(r.stderr)); getError = m ? 'HTTP ' + m[1] : 'curl exit ' + r.status; }
-  return r.status === 0 ? r.stdout : null;
+function git(args, ms) {
+  const r = require('child_process').spawnSync('git', args,
+    { timeout: Math.max(500, ms), env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+  if (r.status === 0) return r.stdout;
+  gitError = r.error ? r.error.code : (String(r.stderr).trim().split('\n').pop() || 'git exit ' + r.status).slice(0, 160);
+  return null;
 }
 const blobSha = buf => require('crypto').createHash('sha1')
   .update(Buffer.concat([Buffer.from(`blob ${buf.length}\0`), buf])).digest('hex');
@@ -135,46 +139,48 @@ function freshNote(input) {
   fs.writeFileSync(sp, String(tries + 1));
   const failed = why => `Could not confirm that your session rules are current (${why}); they may be days old. `
     + (tries + 1 < TRIES ? 'This is tried again on the next message; don\'t mention it to Matt yet, unless this is an unattended job: then note it in the final result.' : `That was the last of ${TRIES} tries: tell Matt in one line.`);
-  let tree = null;
-  try { tree = JSON.parse(get(API + 'git/trees/main:claude?recursive=1', 'json', 4000)).tree; } catch (e) {}
-  // In a cuepri-workspace session the lookup failed three times, and worked once this repo was attached
-  // (2026-12-28). Likely the session's repo access; the HTTP code before attaching wasn't recorded.
-  if (!Array.isArray(tree)) return failed(`GitHub lookup failed, ${getError}`) + (tries ? '' :
-    ` In a cloud session someone is using, fix it now: attach mjshuster1/personal with the add_repo tool (access "read"), don't clone it, then run: echo '{"session_id":"${(input && input.session_id) || 'nosession'}"}' | node "${__filename}" and follow what it prints (only the time and date means the rules are current). If a step is refused or missing, don't retry it or work around it; carry on.`);
-  const stale = tree.filter(f => f.type === 'blob' && /^(CLAUDE|pages\/[\w-]+)\.md$/.test(f.path) && have[f.path] !== f.sha);
-  let note = '', missed = 0;
-  const updated = [];
-  for (const f of stale) {
-    try {
-      const left = end - Date.now();
-      const buf = left > 500 ? get(API + 'git/blobs/' + f.sha, 'raw', Math.min(left, 3000)) : null;
-      if (!buf || blobSha(buf) !== f.sha) { missed++; continue; }
-      const text = buf.toString('utf8');
-      if (f.path !== 'CLAUDE.md') {
-        const name = path.basename(f.path);
-        fs.mkdirSync(path.join(home, 'pages'), { recursive: true });
-        put(path.join(home, 'pages', name), text);
-        updated.push(name);
-        pages[name] = f.sha;
-        put(pagesFile, JSON.stringify(pages) + '\n');
-        continue;
-      }
-      const file = path.join(home, 'CLAUDE.md'), cur = fs.readFileSync(file, 'utf8');
-      const start = cur.indexOf('<!-- personal:start'), b = cur.indexOf('<!-- personal:end -->');
-      if (start < 0 || b < start) { missed++; continue; }
-      const a = cur.indexOf('\n', start) + 1;
-      const old = new Set(cur.slice(a, b).split('\n').map(l => l.trim()));
-      const fresh = text.split('\n').filter(l => l.trim() && !old.has(l.trim())).join('\n');
-      put(file, cur.slice(0, a) + text.trim() + '\n' + cur.slice(b));
-      note = 'Your session rules were out of date, and ~/.claude/CLAUDE.md has just been updated from main. Before other work, read that file and follow it over the rules loaded at session start. Tell Matt in one line that you read the updated rules.'
-        + (fresh && fresh.length <= NEW_MAX ? ` New or changed lines:\n${fresh}` : '');
-      put(shaFile, f.sha + '\n');
-    } catch (e) { missed++; }
-  }
-  if (updated.length) note += (note ? '\n' : '') + `These rules pages were just updated from main: ${updated.join(', ')} in ~/.claude/pages. If you already read one in this session, read it again before relying on it.`;
-  if (missed) note += (note ? '\n' : '') + failed('update failed');
-  else try { fs.writeFileSync(sp, String(TRIES)); } catch (e) {}
-  return note;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-rules-'));
+  try {
+    // The newest commit's file list only; a file's text is fetched when it's read below.
+    const list = git(['clone', '-q', '--bare', '--depth', '1', '--filter=blob:none', REPO, dir], 4000)
+      && git(['-C', dir, 'ls-tree', '-r', 'HEAD:claude'], 1000);
+    if (!list) return failed(`GitHub lookup failed: ${gitError}`);
+    const tree = String(list).split('\n').map(l => /^\d+ blob (\w+)\t(.+)$/.exec(l)).filter(Boolean).map(m => ({ sha: m[1], path: m[2] }));
+    const stale = tree.filter(f => /^(CLAUDE|pages\/[\w-]+)\.md$/.test(f.path) && have[f.path] !== f.sha);
+    let note = '', missed = 0;
+    const updated = [];
+    for (const f of stale) {
+      try {
+        const left = end - Date.now();
+        const buf = left > 500 ? git(['-C', dir, 'cat-file', 'blob', f.sha], Math.min(left, 3000)) : null;
+        if (!buf || blobSha(buf) !== f.sha) { missed++; continue; }
+        const text = buf.toString('utf8');
+        if (f.path !== 'CLAUDE.md') {
+          const name = path.basename(f.path);
+          fs.mkdirSync(path.join(home, 'pages'), { recursive: true });
+          put(path.join(home, 'pages', name), text);
+          updated.push(name);
+          pages[name] = f.sha;
+          put(pagesFile, JSON.stringify(pages) + '\n');
+          continue;
+        }
+        const file = path.join(home, 'CLAUDE.md'), cur = fs.readFileSync(file, 'utf8');
+        const start = cur.indexOf('<!-- personal:start'), b = cur.indexOf('<!-- personal:end -->');
+        if (start < 0 || b < start) { missed++; continue; }
+        const a = cur.indexOf('\n', start) + 1;
+        const old = new Set(cur.slice(a, b).split('\n').map(l => l.trim()));
+        const fresh = text.split('\n').filter(l => l.trim() && !old.has(l.trim())).join('\n');
+        put(file, cur.slice(0, a) + text.trim() + '\n' + cur.slice(b));
+        note = 'Your session rules were out of date, and ~/.claude/CLAUDE.md has just been updated from main. Before other work, read that file and follow it over the rules loaded at session start. Tell Matt in one line that you read the updated rules.'
+          + (fresh && fresh.length <= NEW_MAX ? ` New or changed lines:\n${fresh}` : '');
+        put(shaFile, f.sha + '\n');
+      } catch (e) { missed++; }
+    }
+    if (updated.length) note += (note ? '\n' : '') + `These rules pages were just updated from main: ${updated.join(', ')} in ~/.claude/pages. If you already read one in this session, read it again before relying on it.`;
+    if (missed) note += (note ? '\n' : '') + failed('update failed');
+    else try { fs.writeFileSync(sp, String(TRIES)); } catch (e) {}
+    return note;
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
 // Once per session: '' unless the instructions loaded on every message are over
