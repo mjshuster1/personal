@@ -127,6 +127,15 @@ How a lead works with Matt and its children:
 - Every brief tells the child to hold its turn with a foreground wait loop
   during long runs (full e2e, deploy gates): a cloud container restarts
   when the turn goes idle and kills detached runs.
+- The brief for any step that changes code or settings includes this,
+  word for word: "In your report, including one that sends a patch for a
+  yes, answer both in a line each, with how you checked, or 'doesn't
+  apply' and why: (1) Does the change work for someone who already has
+  the old version (saved data, settings, an installed or pasted-in
+  copy), not only on a fresh start? (2) If the changed code finds a
+  problem or fails, does that show in what the person who needs to know
+  actually reads (the email, page or report), not only in a log?"
+  (Matt, 2026-12-30).
 
 ## Lanes and open work
 
